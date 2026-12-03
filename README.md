@@ -31,7 +31,7 @@ envole-toi/
     │   ├── Marguerite-Berton.jpg
     │   ├── Nathalie-Royer-240x240.jpg
     │   ├── yveline-malherbe.jpg
-    │   └── elisabeth-van-meenen.jpg   # (ajoutez sa photo ici)
+    │   └── elisabeth-van-meenen.png
     ├── documents/
     │   ├── Envole-Toi_Candidature_partie1.pdf
     │   └── Envole-Toi_Candidature_partie2.pdf
