@@ -1,0 +1,4072 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ASBL Envole-Toi — Parcours vers l'autonomie | Bruxelles</title>
+  <meta name="description" content="L'ASBL Envole-Toi accompagne les jeunes issu(e)s des services agréés de l'Aide à la jeunesse à Bruxelles vers l'autonomie : logements à tarif social et accompagnement socio-éducatif durant 3 ans." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS — WARM INSTITUTIONAL NGO AESTHETIC
+       ========================================================================== */
+    :root {
+      --bg-page: #FAF8F4;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F2EDE4;
+      --bg-warm: #EAE2D3;
+      --bg-primary: #1B4332;
+      --bg-primary-hover: #143326;
+      --bg-primary-soft: #E8F0EC;
+      --text-link: #1B4332;
+      --accent: #C57335;
+      --accent-hover: #A85E27;
+      --accent-soft: #FBF0E6;
+      --ink-main: #1F2421;
+      --ink-secondary: #4B554F;
+      --ink-muted: #6A736D;
+      --ink-on-primary: #FAF8F4;
+      --border: #E2DBD0;
+      --border-strong: #CFC5B5;
+      --success: #2A6F4E;
+      --success-soft: #E5F3EC;
+      --warning: #B4690E;
+      --warning-soft: #FEF5E6;
+      --shadow-xs: 0 1px 2px rgba(27, 45, 36, 0.05);
+      --shadow-sm: 0 4px 12px rgba(27, 45, 36, 0.06);
+      --shadow-md: 0 12px 28px rgba(27, 45, 36, 0.08);
+      --shadow-lg: 0 20px 44px rgba(27, 45, 36, 0.12);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+      --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --header-h: 74px;
+      --container-max: 1180px;
+      --transition: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #121714;
+      --bg-surface: #1A211D;
+      --bg-subtle: #222B26;
+      --bg-warm: #2A352F;
+      --bg-primary: #3D8B68;
+      --bg-primary-hover: #4EA17B;
+      --bg-primary-soft: rgba(61, 139, 104, 0.18);
+      --text-link: #8CD3B0;
+      --accent: #E29452;
+      --accent-hover: #EDAA6D;
+      --accent-soft: rgba(226, 148, 82, 0.16);
+      --ink-main: #F1ECE3;
+      --ink-secondary: #C5C0B6;
+      --ink-muted: #949B96;
+      --ink-on-primary: #FFFFFF;
+      --border: #2C3731;
+      --border-strong: #3E4D45;
+      --success: #52B788;
+      --success-soft: rgba(82, 183, 136, 0.16);
+      --warning: #E9A94B;
+      --warning-soft: rgba(233, 169, 75, 0.16);
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.38);
+      --shadow-lg: 0 22px 48px rgba(0, 0, 0, 0.48);
+    }
+
+    /* ==========================================================================
+       RESET & GLOBAL STABILITY (ALL DEVICES & DIMENSIONS)
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink-main);
+      background-color: var(--bg-page);
+      overflow-x: clip;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    body.no-scroll {
+      overflow: hidden;
+    }
+
+    img, svg, iframe {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .inline-link {
+      color: var(--text-link);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-serif);
+      line-height: 1.2;
+      margin: 0;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      overflow-wrap: break-word;
+    }
+
+    p {
+      margin: 0;
+      overflow-wrap: break-word;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: clamp(16px, 4vw, 32px);
+    }
+
+    /* ==========================================================================
+       TOP INSTITUTIONAL BAR & STICKY NAVIGATION
+       ========================================================================== */
+    .top-strip {
+      background: #1B4332;
+      color: #FAF8F4;
+      font-size: 0.8125rem;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .top-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .top-strip-info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .top-strip-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      opacity: 0.94;
+      white-space: nowrap;
+    }
+
+    .top-strip-item:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: color-mix(in srgb, var(--bg-surface) 94%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      min-height: var(--header-h);
+      display: flex;
+      align-items: center;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+      padding: 6px 0;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--bg-primary);
+      color: var(--ink-on-primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--ink-main);
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .nav-link {
+      background: transparent;
+      border: 0;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 0.89rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    .nav-link:hover {
+      background: var(--bg-subtle);
+      color: var(--ink-main);
+    }
+
+    .nav-link.active {
+      background: var(--bg-primary-soft);
+      color: var(--text-link);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--ink-secondary);
+      display: grid;
+      place-items: center;
+      transition: all var(--transition);
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--ink-main);
+    }
+
+    .hamburger-btn {
+      display: none;
+    }
+
+    /* Mobile Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(15, 24, 19, 0.55);
+      backdrop-filter: blur(3px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 130;
+      width: min(340px, 88vw);
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      transform: translateX(102%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .mobile-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .drawer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .drawer-nav .nav-link {
+      text-align: left;
+      padding: 13px 14px;
+      font-size: 1rem;
+      width: 100%;
+    }
+
+    .drawer-footer {
+      padding-top: 16px;
+      margin-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       BUTTONS, BADGES & COMMON COMPONENTS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: all var(--transition);
+      text-align: center;
+      line-height: 1.25;
+      white-space: normal;
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      min-height: 38px;
+      font-size: 0.85rem;
+    }
+
+    .btn-primary {
+      background: var(--bg-primary);
+      color: var(--ink-on-primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--bg-primary-hover);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-outline {
+      background: var(--bg-surface);
+      border-color: var(--border-strong);
+      color: var(--ink-main);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-subtle);
+      border-color: var(--bg-primary);
+    }
+
+    .btn-soft {
+      background: var(--bg-primary-soft);
+      color: var(--text-link);
+    }
+
+    .btn-soft:hover {
+      filter: brightness(0.96);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+    }
+
+    .pill-primary {
+      background: var(--bg-primary-soft);
+      color: var(--text-link);
+    }
+
+    .pill-accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .pill-success {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .pill-warning {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: clamp(20px, 3vw, 28px);
+      box-shadow: var(--shadow-xs);
+      min-width: 0;
+    }
+
+    .section {
+      padding-block: clamp(36px, 5.5vw, 68px);
+    }
+
+    .section-alt {
+      background: var(--bg-subtle);
+      border-block: 1px solid var(--border);
+    }
+
+    .section-head {
+      max-width: 760px;
+      margin-bottom: clamp(24px, 4vw, 38px);
+    }
+
+    .section-title {
+      font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+      margin-bottom: 10px;
+      color: var(--ink-main);
+    }
+
+    .section-lead {
+      font-size: clamp(0.98rem, 1.5vw, 1.08rem);
+      color: var(--ink-secondary);
+    }
+
+    /* ==========================================================================
+       TAB PANELS (INSTANT SPA ROUTING)
+       ========================================================================== */
+    main {
+      flex: 1;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeSlide 0.28s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page-banner {
+      background: linear-gradient(135deg, #1B4332 0%, #24523E 100%);
+      color: #FAF8F4;
+      padding-block: clamp(34px, 5vw, 56px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    [data-theme="dark"] .page-banner {
+      background: linear-gradient(135deg, #173326 0%, #1F4534 100%);
+    }
+
+    .page-banner::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(226, 148, 82, 0.22) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .page-banner .eyebrow {
+      color: #F2BA82;
+    }
+
+    .page-banner h1 {
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      margin-bottom: 12px;
+      color: #FFFFFF;
+    }
+
+    .page-banner p {
+      max-width: 740px;
+      color: rgba(250, 248, 244, 0.88);
+      font-size: clamp(0.98rem, 1.6vw, 1.1rem);
+    }
+
+    /* ==========================================================================
+       HOME HERO & STATS
+       ========================================================================== */
+    .hero {
+      padding-block: clamp(36px, 6vw, 76px);
+      background:
+        radial-gradient(circle at 88% 15%, rgba(197, 115, 53, 0.10), transparent 42%),
+        radial-gradient(circle at 12% 85%, rgba(27, 67, 50, 0.08), transparent 45%),
+        var(--bg-page);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: clamp(28px, 5vw, 52px);
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.4vw, 3.35rem);
+      line-height: 1.12;
+      margin-bottom: 18px;
+      color: var(--ink-main);
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--text-link);
+    }
+
+    .hero-desc {
+      font-size: clamp(1.02rem, 1.6vw, 1.15rem);
+      color: var(--ink-secondary);
+      margin-bottom: 26px;
+      max-width: 60ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .hero-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hero-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(22px, 3vw, 30px);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .goal-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .goal-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .goal-numbers {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text-link);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-warm);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 43.3%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, var(--bg-primary), var(--accent));
+    }
+
+    .mini-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .mini-stat {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+
+    .mini-stat strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      color: var(--ink-main);
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .mini-stat span {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      display: block;
+      line-height: 1.35;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(16px, 2.5vw, 24px);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(18px, 3vw, 28px);
+    }
+
+    .stat-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .stat-figure {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.8vw, 2.75rem);
+      font-weight: 700;
+      color: var(--text-link);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--ink-main);
+    }
+
+    .stat-text {
+      color: var(--ink-secondary);
+      font-size: 0.94rem;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .value-tile {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+    }
+
+    .value-tile h4 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .value-tile p {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+    }
+
+    /* ==========================================================================
+       PORTRAIT CARDS — CONSEIL D'ADMINISTRATION, COMITÉS & ÉQUIPE SOCIO-ÉD.
+       ========================================================================== */
+    .team-group {
+      margin-bottom: clamp(32px, 5vw, 48px);
+    }
+
+    .team-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .team-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .team-group-head h3 {
+      font-size: clamp(1.32rem, 2.4vw, 1.65rem);
+      color: var(--ink-main);
+    }
+
+    .people-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+      gap: clamp(16px, 2.5vw, 22px);
+    }
+
+    .person-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition), box-shadow var(--transition);
+      min-width: 0;
+    }
+
+    .person-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .person-photo-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 4.35;
+      background: linear-gradient(155deg, var(--bg-primary-soft) 0%, var(--bg-warm) 100%);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .person-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+      position: relative;
+      z-index: 2;
+    }
+
+    .person-monogram {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .person-medallion {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: var(--bg-primary);
+      color: var(--ink-on-primary);
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      border: 3px solid var(--bg-surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .person-badge-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    .person-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .person-name {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--ink-main);
+    }
+
+    .person-role {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .person-bio {
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    .duo-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .duo-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      min-width: 0;
+    }
+
+    .duo-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--bg-primary);
+      color: var(--ink-on-primary);
+      font-family: var(--font-serif);
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       ABOUT: RESIDENCES & TIMELINE
+       ========================================================================== */
+    .residence-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .residence-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .residence-count {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .timeline {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding-left: 28px;
+      border-left: 2px solid var(--border-strong);
+      margin-left: 10px;
+    }
+
+    .timeline-item {
+      position: relative;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -37px;
+      top: 22px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--bg-primary);
+      border: 3px solid var(--bg-page);
+      box-shadow: 0 0 0 2px var(--bg-primary);
+    }
+
+    .timeline-year {
+      display: inline-block;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.12rem;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    /* ==========================================================================
+       CANDIDATURES: 10 DÉFIS + DOSSIERS OFFICIELS PARTIE 1 & PARTIE 2
+       ========================================================================== */
+    .challenge-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .challenge-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 15px 16px;
+      font-size: 0.94rem;
+      color: var(--ink-secondary);
+    }
+
+    .challenge-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.82rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .dossier-switcher {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .dossier-tab-btn {
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-strong);
+      background: var(--bg-surface);
+      text-align: left;
+      transition: all var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .dossier-tab-btn:hover {
+      border-color: var(--bg-primary);
+    }
+
+    .dossier-tab-btn.active {
+      background: var(--bg-primary-soft);
+      border-color: var(--bg-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .dossier-tab-btn strong {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: var(--ink-main);
+    }
+
+    .dossier-tab-btn span {
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+    }
+
+    .subdoc-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .subdoc-btn {
+      padding: 9px 15px;
+      min-height: 40px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-page);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      transition: all var(--transition);
+    }
+
+    .subdoc-btn.active {
+      background: var(--bg-primary);
+      border-color: var(--bg-primary);
+      color: #FFFFFF;
+    }
+
+    /* Official Letter Box */
+    .letter-sheet {
+      background: var(--bg-page);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: clamp(20px, 3.5vw, 34px);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .letter-header-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .signature-triple {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--border-strong);
+    }
+
+    .sig-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sig-box strong {
+      font-size: 0.86rem;
+      color: var(--ink-main);
+    }
+
+    .sig-box span {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 6px;
+    }
+
+    /* Charte sections */
+    .charte-block {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+
+    .charte-block h4 {
+      font-size: 1.12rem;
+      color: var(--text-link);
+      margin-bottom: 10px;
+    }
+
+    .charte-list {
+      margin: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.93rem;
+      color: var(--ink-secondary);
+    }
+
+    .charte-list ul {
+      margin-top: 6px;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Partie 2 Competency Domain Tables */
+    .domain-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: clamp(18px, 3vw, 26px);
+      margin-bottom: 22px;
+    }
+
+    .domain-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--bg-primary-soft);
+    }
+
+    .domain-header h4 {
+      font-size: 1.25rem;
+      color: var(--text-link);
+    }
+
+    .comp-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 14px;
+    }
+
+    .comp-table {
+      width: 100%;
+      min-width: 640px;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .comp-table th {
+      background: var(--bg-subtle);
+      color: var(--ink-main);
+      font-weight: 700;
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .comp-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--ink-secondary);
+    }
+
+    .comp-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .level-select {
+      min-height: 38px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-page);
+      color: var(--ink-main);
+      font-weight: 600;
+      font-size: 0.85rem;
+      width: 100%;
+      min-width: 145px;
+    }
+
+    .obj-input {
+      width: 100%;
+      min-height: 38px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-page);
+      color: var(--ink-main);
+      font-size: 0.86rem;
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink-main);
+    }
+
+    .form-hint {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-page);
+      color: var(--ink-main);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--bg-primary);
+      box-shadow: 0 0 0 3px var(--bg-primary-soft);
+    }
+
+    .form-textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    /* ==========================================================================
+       DONATIONS: CALCULATOR & EPC QR CODE
+       ========================================================================== */
+    .donation-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(20px, 3vw, 32px);
+      align-items: start;
+    }
+
+    .amount-chips {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .amount-chip {
+      padding: 10px 6px;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-page);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--ink-main);
+      transition: all var(--transition);
+    }
+
+    .amount-chip.active {
+      background: var(--bg-primary);
+      border-color: var(--bg-primary);
+      color: #FFFFFF;
+    }
+
+    .tax-banner {
+      background: var(--success-soft);
+      border: 1px solid color-mix(in srgb, var(--success) 30%, transparent);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin-block: 14px;
+      font-size: 0.9rem;
+      color: var(--ink-main);
+    }
+
+    .tax-banner strong {
+      color: var(--success);
+    }
+
+    .iban-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .iban-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--ink-main);
+      word-break: break-all;
+    }
+
+    .qr-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .qr-frame {
+      background: #FFFFFF;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: inline-grid;
+      place-items: center;
+      width: 216px;
+      height: 216px;
+      max-width: 100%;
+    }
+
+    .qr-frame img, .qr-frame svg, .qr-frame canvas {
+      width: 184px !important;
+      height: 184px !important;
+    }
+
+    /* ==========================================================================
+       INFORMATIONS: VISITE DE LA REINE MATHILDE & CHRONOLOGIE OFFICIELLE
+       ========================================================================== */
+    .royal-feature {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      align-items: stretch;
+      margin-bottom: 36px;
+    }
+
+    .royal-media {
+      position: relative;
+      min-height: 360px;
+      background: #1B4332;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+
+    .royal-media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 2;
+    }
+
+    .royal-caption {
+      position: relative;
+      z-index: 3;
+      background: rgba(16, 33, 25, 0.88);
+      backdrop-filter: blur(6px);
+      color: #FAF8F4;
+      padding: 13px 18px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .royal-content {
+      padding: clamp(24px, 4vw, 38px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .royal-content h2 {
+      font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+      color: var(--ink-main);
+    }
+
+    .royal-content p {
+      color: var(--ink-secondary);
+      font-size: 0.97rem;
+    }
+
+    .royal-highlights {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 6px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .royal-highlight-item {
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+    }
+
+    .royal-highlight-item strong {
+      display: block;
+      color: var(--ink-main);
+      font-size: 0.9rem;
+    }
+
+    .info-feed-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .info-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--bg-primary);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .info-card.highlight {
+      border-left-color: var(--accent);
+    }
+
+    .info-date {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .info-card p {
+      font-size: 0.95rem;
+      color: var(--ink-secondary);
+    }
+
+    /* FAQ */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .filter-chip {
+      padding: 8px 14px;
+      min-height: 38px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      transition: all var(--transition);
+    }
+
+    .filter-chip.active {
+      background: var(--bg-primary);
+      border-color: var(--bg-primary);
+      color: #FFFFFF;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .faq-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .faq-trigger {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: 16px 20px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--ink-main);
+    }
+
+    .faq-trigger:hover {
+      background: var(--bg-subtle);
+    }
+
+    .faq-icon {
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(180deg);
+    }
+
+    .faq-body {
+      display: none;
+      padding: 0 20px 18px;
+      color: var(--ink-secondary);
+      font-size: 0.94rem;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    .faq-item.open .faq-body {
+      display: block;
+    }
+
+    /* ==========================================================================
+       CONTACTS & MAP
+       ========================================================================== */
+    .map-wrapper {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      height: 300px;
+      width: 100%;
+    }
+
+    .map-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* ==========================================================================
+       MODAL (RECAPITULATIF & ENVOI)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 160;
+      background: rgba(15, 24, 19, 0.62);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      width: min(620px, 100%);
+      max-height: 88dvh;
+      overflow-y: auto;
+      padding: clamp(20px, 3vw, 28px);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal-pre {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 240px;
+      overflow-y: auto;
+      color: var(--ink-secondary);
+    }
+
+    /* ==========================================================================
+       FOOTER & TOAST
+       ========================================================================== */
+    .site-footer {
+      background: #142B20;
+      color: #EAE6DC;
+      padding-block: clamp(40px, 5vw, 56px) 24px;
+      margin-top: auto;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: clamp(24px, 4vw, 44px);
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: #FFFFFF;
+      margin-bottom: 14px;
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.92rem;
+    }
+
+    .footer-links button, .footer-links a {
+      background: none;
+      border: 0;
+      padding: 0;
+      color: rgba(234, 230, 220, 0.84);
+      text-align: left;
+      transition: color 0.18s ease;
+    }
+
+    .footer-links button:hover, .footer-links a:hover {
+      color: #F2BA82;
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: rgba(234, 230, 220, 0.68);
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: calc(100vw - 32px);
+    }
+
+    .toast {
+      background: var(--ink-main);
+      color: var(--bg-page);
+      padding: 13px 18px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-lg);
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: fadeSlide 0.22s ease;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS — ZERO OVERFLOW FROM 320px TO 2560px+
+       ========================================================================== */
+    @media (max-width: 1160px) {
+      .desktop-nav {
+        display: none;
+      }
+      .hamburger-btn {
+        display: grid;
+      }
+      .hero-grid,
+      .donation-layout,
+      .royal-feature {
+        grid-template-columns: 1fr;
+      }
+      .royal-media {
+        min-height: 290px;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .grid-3,
+      .values-grid,
+      .footer-grid,
+      .signature-triple {
+        grid-template-columns: 1fr;
+      }
+      .grid-2,
+      .challenge-grid,
+      .form-grid,
+      .dossier-switcher,
+      .letter-header-grid,
+      .duo-strip,
+      .royal-highlights,
+      .info-feed-grid {
+        grid-template-columns: 1fr;
+      }
+      .amount-chips {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 540px) {
+      .top-strip {
+        display: none;
+      }
+      .header-cta-donate {
+        display: none;
+      }
+      .mini-stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-actions .btn {
+        width: 100%;
+      }
+      .timeline {
+        padding-left: 20px;
+        margin-left: 6px;
+      }
+      .timeline-item {
+        padding: 16px;
+      }
+      .timeline-item::before {
+        left: -29px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .brand-name {
+        font-size: 1.06rem;
+      }
+      .amount-chips {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media print {
+      .top-strip, .site-header, .site-footer, .toast-container, .no-print, .page-banner, .dossier-switcher, .subdoc-tabs {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF;
+        color: #000000;
+      }
+      .card, .domain-card, .letter-sheet, .charte-block {
+        box-shadow: none !important;
+        border-color: #999999 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP INSTITUTIONAL BAR -->
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <div class="top-strip-info">
+        <span class="top-strip-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          105 Rue François Gay, 1150 Bruxelles
+        </span>
+        <a class="top-strip-item" href="tel:+32475515290">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +32 475 51 52 90
+        </a>
+        <a class="top-strip-item" href="mailto:secretariat@envole-toi.be">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          secretariat@envole-toi.be
+        </a>
+      </div>
+      <div class="top-strip-info">
+        <span class="top-strip-item">BCE : 636.793.221 · ASBL agréée via Fédération Froidure</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#accueil" class="brand" onclick="navigateTo('accueil'); return false;" aria-label="ASBL Envole-Toi — Accueil">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 7h.01"/>
+            <path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"/>
+            <path d="m20 7 2 .5-2 .5"/>
+            <path d="M10 18v3"/>
+            <path d="M14 17.75V21"/>
+            <path d="M7 18a6 6 0 0 0 3.84-10.61"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Envole-Toi</span>
+          <span class="brand-sub">ASBL · Bruxelles</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navigation principale">
+        <button class="nav-link active" data-tab="accueil" onclick="navigateTo('accueil')">Accueil</button>
+        <button class="nav-link" data-tab="apropos" onclick="navigateTo('apropos')">À propos d'Envole-Toi</button>
+        <button class="nav-link" data-tab="candidatures" onclick="navigateTo('candidatures')">Candidatures des jeunes</button>
+        <button class="nav-link" data-tab="soutenir" onclick="navigateTo('soutenir')">Nous soutenir</button>
+        <button class="nav-link" data-tab="informations" onclick="navigateTo('informations')">Informations</button>
+        <button class="nav-link" data-tab="contacts" onclick="navigateTo('contacts')">Contacts</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-accent btn-sm header-cta-donate" onclick="navigateTo('soutenir')">Faire un don</button>
+        <button class="icon-btn" id="themeToggle" onclick="toggleTheme()" title="Changer de thème clair/sombre" aria-label="Changer de thème">
+          <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button class="icon-btn hamburger-btn" id="drawerOpenBtn" onclick="openDrawer()" aria-label="Ouvrir le menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE DRAWER -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Menu mobile" aria-hidden="true">
+    <div class="drawer-header">
+      <span class="brand-name">ASBL Envole-Toi</span>
+      <button class="icon-btn" onclick="closeDrawer()" aria-label="Fermer le menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <nav class="drawer-nav">
+      <button class="nav-link active" data-tab="accueil" onclick="navigateTo('accueil'); closeDrawer();">Accueil</button>
+      <button class="nav-link" data-tab="apropos" onclick="navigateTo('apropos'); closeDrawer();">À propos d'Envole-Toi</button>
+      <button class="nav-link" data-tab="candidatures" onclick="navigateTo('candidatures'); closeDrawer();">Candidatures des jeunes</button>
+      <button class="nav-link" data-tab="soutenir" onclick="navigateTo('soutenir'); closeDrawer();">Nous soutenir</button>
+      <button class="nav-link" data-tab="informations" onclick="navigateTo('informations'); closeDrawer();">Informations</button>
+      <button class="nav-link" data-tab="contacts" onclick="navigateTo('contacts'); closeDrawer();">Contacts</button>
+    </nav>
+    <div class="drawer-footer">
+      <button class="btn btn-accent" onclick="navigateTo('soutenir'); closeDrawer();">Faire un don déductible</button>
+      <button class="btn btn-outline" onclick="navigateTo('candidatures'); closeDrawer();">Déposer une candidature</button>
+      <small style="color:var(--ink-muted); font-size:0.8rem;">105 Rue François Gay, 1150 Bruxelles<br>+32 475 51 52 90 · secretariat@envole-toi.be</small>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT AREA -->
+  <main id="mainContent">
+
+    <!-- ======================================================================
+         TAB 1 : ACCUEIL
+         ====================================================================== -->
+    <section id="tab-accueil" class="tab-panel active" aria-labelledby="home-title">
+      <div class="hero">
+        <div class="container hero-grid">
+          <div>
+            <span class="eyebrow">Aide à la Jeunesse · Région de Bruxelles-Capitale</span>
+            <h1 id="home-title">Accompagner les jeunes vers <em>l'autonomie</em> à la sortie des institutions.</h1>
+            <p class="hero-desc">
+              L'ASBL <strong>Envole-Toi</strong> aide les jeunes issu(e)s des services agréés de l'Aide à la jeunesse dans leur transition vers la vie adulte, en leur offrant un logement en colocation à tarif social et un accompagnement socio-éducatif humain durant trois années.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" onclick="navigateTo('candidatures')">
+                Déposer une candidature
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+              <button class="btn btn-accent" onclick="navigateTo('soutenir')">Soutenir le projet</button>
+              <button class="btn btn-outline" onclick="navigateTo('apropos')">Découvrir l'ASBL</button>
+            </div>
+            <div class="hero-meta">
+              <span class="hero-meta-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+                Créée en 2015 à Bruxelles
+              </span>
+              <span class="hero-meta-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+                47 jeunes accueillis (2015–2024)
+              </span>
+              <span class="hero-meta-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+                Suivi durant 3 ans
+              </span>
+            </div>
+          </div>
+
+          <div class="hero-panel">
+            <div>
+              <span class="pill pill-accent" style="margin-bottom:10px;">Objectif d'expansion immobilière</span>
+              <h2 style="font-size:1.45rem; margin-bottom:6px;">Développer notre capacité d'accueil</h2>
+              <p style="font-size:0.92rem; color:var(--ink-secondary);">
+                Nous souhaitons porter notre offre de logements de <strong>13 à 30 chambres</strong> dans des habitations conviviales de 5 à 6 unités maximum.
+              </p>
+            </div>
+
+            <div class="goal-box">
+              <div class="goal-header">
+                <span style="font-weight:600; font-size:0.9rem; color:var(--ink-secondary);">Progression des chambres</span>
+                <span class="goal-numbers">13 / 30 chambres</span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-label="Objectif chambres" aria-valuemin="0" aria-valuemax="30" aria-valuenow="13">
+                <div class="progress-fill"></div>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:0.82rem; color:var(--ink-muted); gap:8px; flex-wrap:wrap;">
+                <span>43 % de l'objectif atteint</span>
+                <span>3 communes bruxelloises</span>
+              </div>
+            </div>
+
+            <div class="mini-stats-grid">
+              <div class="mini-stat">
+                <strong>47+</strong>
+                <span>Jeunes accueillis et accompagnés entre 2015 et 2024</span>
+              </div>
+              <div class="mini-stat">
+                <strong>3 ans</strong>
+                <span>Durée de l'accompagnement socio-éducatif personnalisé</span>
+              </div>
+            </div>
+
+            <button class="btn btn-soft" style="width:100%;" onclick="navigateTo('soutenir')">
+              Aider à financer ou mettre un bien à disposition
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- LE CONSTAT -->
+      <div class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Le Constat à Bruxelles</span>
+            <h2 class="section-title">Une rupture brutale à la majorité</h2>
+            <p class="section-lead">
+              Lorsqu'ils atteignent 18 ans, de nombreux jeunes quittant les institutions de l'Aide à la Jeunesse se retrouvent soudainement seuls face au logement, aux études et aux démarches administratives.
+            </p>
+          </div>
+
+          <div class="grid-3">
+            <article class="card stat-card">
+              <span class="pill pill-primary" style="align-self:flex-start;">Aide à la Jeunesse</span>
+              <div class="stat-figure">~4 200</div>
+              <h3 class="stat-label">Plus de 4 000 jeunes pris en charge</h3>
+              <p class="stat-text">
+                Environ 4 200 jeunes en danger ou en difficulté (à l'exclusion des jeunes ayant commis un fait qualifié infraction) sont pris en charge par les Services de l'Aide à la Jeunesse à Bruxelles. Parmi ceux-ci, <strong>moins de 500 jeunes</strong> sont accueillis au sein des Services Résidentiels Généraux (SRG).
+              </p>
+            </article>
+
+            <article class="card stat-card">
+              <span class="pill pill-accent" style="align-self:flex-start;">Départ des Institutions</span>
+              <div class="stat-figure">~80 / an</div>
+              <h3 class="stat-label">Sortie des SRG à 18 ans</h3>
+              <p class="stat-text">
+                Environ 80 jeunes quittent ces institutions (Services Résidentiels Généraux) chaque année à leur majorité, et une majorité d'entre eux ne trouve pas de logement adapté et accessible.
+              </p>
+            </article>
+
+            <article class="card stat-card">
+              <span class="pill pill-warning" style="align-self:flex-start;">Soutien socio-éducatif</span>
+              <div class="stat-figure">0 relais</div>
+              <h3 class="stat-label">Fin brutale de l'encadrement</h3>
+              <p class="stat-text">
+                À leur sortie d'institution, ils ne bénéficient plus de soutien socio-éducatif de proximité, alors même que la construction d'un projet de vie stable demande du temps et des repères fiables.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- NOTRE ENGAGEMENT & MISSION -->
+      <div class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Notre Engagement</span>
+            <h2 class="section-title">Un toit digne et un accompagnement sur mesure</h2>
+            <p class="section-lead">
+              <strong>Notre mission :</strong> aider les jeunes issus du milieu institutionnel de l'Aide à la Jeunesse à s'autonomiser durablement grâce à deux piliers indissociables.
+            </p>
+          </div>
+
+          <div class="grid-2">
+            <article class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <span class="pill pill-primary" style="margin-bottom:14px;">Pilier 1 · Logement</span>
+                <h3 style="font-size:1.38rem; margin-bottom:10px;">Un logement à loyer adapté et solidaire</h3>
+                <p style="color:var(--ink-secondary); margin-bottom:16px;">
+                  Nous proposons des colocations à taille humaine de <strong>4 à 5 personnes</strong>, à <strong>tarif social</strong>, où chaque jeune dispose d'un véritable espace privé comprenant sa propre <strong>chambre et salle de bain</strong>, tout en partageant des espaces de vie conviviaux.
+                </p>
+              </div>
+              <div>
+                <button class="btn btn-outline btn-sm" onclick="navigateTo('apropos')">Voir nos maisons d'accueil</button>
+              </div>
+            </article>
+
+            <article class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <span class="pill pill-accent" style="margin-bottom:14px;">Pilier 2 · Accompagnement (3 ans)</span>
+                <h3 style="font-size:1.38rem; margin-bottom:10px;">Une équipe socio-éducative expérimentée</h3>
+                <p style="color:var(--ink-secondary); margin-bottom:16px;">
+                  Chaque jeune bénéficie d'un accompagnement bienveillant durant <strong>3 années</strong> par une équipe de 2 professionnels reconnus : <strong>Elisabeth Van Meenen</strong> et <strong>Yves Worme</strong> (ex-Directrice et Éducateur de la maison d'accueil <em>Les Petits Sapins</em> à Uccle durant une quarantaine d'années).
+                </p>
+                <div class="duo-strip">
+                  <div class="duo-chip">
+                    <div class="duo-avatar">EV</div>
+                    <div style="min-width:0;">
+                      <strong style="display:block; font-size:0.9rem;">Elisabeth Van Meenen</strong>
+                      <span style="font-size:0.78rem; color:var(--ink-muted);">Accompagnement socio-éd.</span>
+                    </div>
+                  </div>
+                  <div class="duo-chip">
+                    <div class="duo-avatar">YW</div>
+                    <div style="min-width:0;">
+                      <strong style="display:block; font-size:0.9rem;">Yves Worme</strong>
+                      <span style="font-size:0.78rem; color:var(--ink-muted);">Éducateur spécialisé</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <button class="btn btn-outline btn-sm" onclick="navigateTo('apropos')">Voir le Conseil & les Comités</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="values-grid">
+            <div class="value-tile">
+              <h4>Dignité</h4>
+              <p>Offrir à chaque jeune un cadre de vie respectueux, sécurisant et valorisant pour bâtir son avenir avec fierté.</p>
+            </div>
+            <div class="value-tile">
+              <h4>Respect</h4>
+              <p>Reconnaître le parcours unique, la parole et le rythme de chaque résident dans un climat de confiance mutuelle.</p>
+            </div>
+            <div class="value-tile">
+              <h4>Éthique</h4>
+              <p>Agir en toute transparence, indépendance et intégrité envers les jeunes, les institutions partenaires et nos donateurs.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA STRIP -->
+      <div class="section">
+        <div class="container">
+          <div class="card" style="background:linear-gradient(135deg, #1B4332 0%, #24523E 100%); color:#FAF8F4; border:0; display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap;">
+            <div style="max-width:620px;">
+              <span class="eyebrow" style="color:#F2BA82;">Agir ensemble</span>
+              <h2 style="font-size:clamp(1.45rem, 2.8vw, 2rem); color:#FFFFFF; margin-bottom:8px;">Chaque geste compte pour ouvrir de nouvelles chambres</h2>
+              <p style="color:rgba(250,248,244,0.88);">Don fiscalement déductible dès 40 € via la Fédération Froidure, mise à disposition d'un bien immobilier ou accompagnement d'un jeune candidat.</p>
+            </div>
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+              <button class="btn btn-accent" onclick="navigateTo('soutenir')">Faire un don maintenant</button>
+              <button class="btn" style="background:rgba(255,255,255,0.14); color:#FFFFFF; border-color:rgba(255,255,255,0.28);" onclick="navigateTo('contacts')">Nous contacter</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 2 : À PROPOS D'ENVOLE-TOI (AVEC LES VRAIES PHOTOS DU CONSEIL & COMITÉS)
+         ====================================================================== -->
+    <section id="tab-apropos" class="tab-panel" aria-labelledby="about-title">
+      <div class="page-banner">
+        <div class="container">
+          <span class="eyebrow">L'Association</span>
+          <h1 id="about-title">À propos d'Envole-Toi</h1>
+          <p>Nos structures d'accueil en Région bruxelloise et en périphérie, les membres du Conseil d'Administration et des Comités, et l'historique du projet depuis 2015.</p>
+        </div>
+      </div>
+
+      <!-- STRUCTURES D'ACCUEIL -->
+      <div class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Implantation</span>
+            <h2 class="section-title">Nos structures d'accueil</h2>
+            <p class="section-lead">Des logements en colocation à taille humaine, situés dans des communes proches des transports en commun et des établissements scolaires.</p>
+          </div>
+
+          <div class="grid-3">
+            <article class="card residence-card">
+              <div class="residence-top">
+                <div>
+                  <h3 style="font-size:1.3rem;">« Le 105 » — Woluwe-Saint-Pierre</h3>
+                  <span style="font-size:0.84rem; color:var(--ink-muted);">105 Rue François Gay, 1150 Bruxelles</span>
+                </div>
+                <div style="text-align:right;">
+                  <div class="residence-count">5</div>
+                  <span style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-muted); font-weight:700;">unités</span>
+                </div>
+              </div>
+              <p style="font-size:0.93rem; color:var(--ink-secondary); flex:1;">
+                Ouvert début 2021, « Le 105 » à Woluwe-Saint-Pierre offre une colocation chaleureuse de 5 unités avec chambres individuelles et salles de bain privatives, à proximité immédiate des transports bruxellois.
+              </p>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; padding-top:10px; border-top:1px solid var(--border);">
+                <span class="pill pill-primary">5 unités</span>
+                <button class="btn btn-soft btn-sm" onclick="navigateTo('candidatures')">Postuler</button>
+              </div>
+            </article>
+
+            <article class="card residence-card">
+              <div class="residence-top">
+                <div>
+                  <h3 style="font-size:1.3rem;">« La Villa » — Wezembeek-Oppem</h3>
+                  <span style="font-size:0.84rem; color:var(--ink-muted);">Première maison d'accueil (2017)</span>
+                </div>
+                <div style="text-align:right;">
+                  <div class="residence-count">4</div>
+                  <span style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-muted); font-weight:700;">unités</span>
+                </div>
+              </div>
+              <p style="font-size:0.93rem; color:var(--ink-secondary); flex:1;">
+                Maison d'accueil de 4 unités à Wezembeek-Oppem où les quatre premiers jeunes ont été accueillis début 2017, offrant un cadre verdoyant et calme propice aux études et à la vie communautaire.
+              </p>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; padding-top:10px; border-top:1px solid var(--border);">
+                <span class="pill pill-primary">4 unités</span>
+                <button class="btn btn-soft btn-sm" onclick="navigateTo('candidatures')">Postuler</button>
+              </div>
+            </article>
+
+            <article class="card residence-card">
+              <div class="residence-top">
+                <div>
+                  <h3 style="font-size:1.3rem;">Av. de la Couronne — Ixelles</h3>
+                  <span style="font-size:0.84rem; color:var(--ink-muted);">330 Av. de la Couronne · Équipé en juin 2025</span>
+                </div>
+                <div style="text-align:right;">
+                  <div class="residence-count">3</div>
+                  <span style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-muted); font-weight:700;">unités</span>
+                </div>
+              </div>
+              <p style="font-size:0.93rem; color:var(--ink-secondary); flex:1;">
+                Nouvel appartement équipé en juin 2025 au 330 Avenue de la Couronne à Ixelles de manière à pouvoir accueillir <strong>3 jeunes filles</strong>, à proximité directe des établissements scolaires et hautes écoles.
+              </p>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; padding-top:10px; border-top:1px solid var(--border);">
+                <span class="pill pill-accent">3 unités · Jeunes filles</span>
+                <button class="btn btn-soft btn-sm" onclick="navigateTo('candidatures')">Postuler</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- GOUVERNANCE & PHOTOS DU CONSEIL ET DES COMITÉS -->
+      <div class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Équipe & Gouvernance</span>
+            <h2 class="section-title">Le Conseil d'Administration & les Comités</h2>
+            <p class="section-lead">Découvrez les administrateurs nommés en décembre 2024, les membres du Comité d'Admission, du Comité Immobilier et l'équipe socio-éducative d'Envole-Toi.</p>
+          </div>
+
+          <!-- 1. CONSEIL D'ADMINISTRATION -->
+          <div class="team-group">
+            <div class="team-group-head">
+              <h3>Le Conseil d'Administration</h3>
+              <span class="pill pill-primary">5 Administrateurs</span>
+            </div>
+            <div class="people-grid">
+              <article class="person-card">
+                <div class="person-photo-wrap">
+                  <div class="person-monogram">
+                    <div class="person-medallion">PG</div>
+                    <span class="person-badge-sub">Président</span>
+                  </div>
+                  <img src="assets/conseil/peter.gangsted.png" onerror="this.style.display='none'" alt="Portrait de Peter Gangsted, Président d'Envole-Toi" />
+                </div>
+                <div class="person-body">
+                  <h4 class="person-name">Peter Gangsted</h4>
+                  <span class="person-role">Président</span>
+                  <p class="person-bio">Conseil d'Administration & Comité Immobilier</p>
+                </div>
+              </article>
+
+              <article class="person-card">
+                <div class="person-photo-wrap">
+                  <div class="person-monogram">
+                    <div class="person-medallion">AG</div>
+                    <span class="person-badge-sub">Secrétaire</span>
+                  </div>
+                  <img src="assets/conseil/anne.geerinckx.png" onerror="this.style.display='none'" alt="Portrait d'Anne Geerinckx, Secrétaire d'Envole-Toi" />
+                </div>
+                <div class="person-body">
+                  <h4 class="person-name">Anne Geerinckx</h4>
+                  <span class="person-role">Secrétaire</span>
+                  <p class="person-bio">Conseil d'Administration, Comité d'Admission & Comité Immobilier</p>
+                </div>
+              </article>
+
+              <article class="person-card">
+                <div class="person-photo-wrap">
+                  <div class="person-monogram">
+                    <div class="person-medallion">FB</div>
+                    <span class="person-badge-sub">Administrateur</span>
+                  </div>
+                  <img src="assets/conseil/francoiscandenbosch.png" onerror="this.style.display='none'" alt="Portrait de François van den Bosch, Administrateur" />
+                </div>
+                <div class="person-body">
+                  <h4 class="person-name">François van den Bosch</h4>
+                  <span class="person-role">Administrateur</span>
+                  <p class="person-bio">Conseil d'Administration & Comité Immobilier</p>
+                </div>
+              </article>
+
+              <article class="person-card">
+                <div class="person-photo-wrap">
+                  <div class="person-monogram">
+                    <div class="person-medallion">JB</div>
+                    <span class="person-badge-sub">Administrateur</span>
+                  </div>
+                </div>
+                <div class="person-body">
+                  <h4 class="person-name">Jean De Beukelaer</h4>
+                  <span class="person-role">Administrateur</span>
+                  <p class="person-bio">Conseil d'Administration (ex-Président d'Envole-Toi)</p>
+                </div>
+              </article>
+
+              <article class="person-card">
+                <div class="person-photo-wrap">
+                  <div class="person-monogram">
+                    <div class="person-medallion">VD</div>
+                    <span class="person-badge-sub">Administrateur</span>
+                  </div>
+                </div>
+                <div class="person-body">
+                  <h4 class="person-name">Vincent Delwiche</h4>
+                  <span class="person-role">Administrateur</span>
+                  <p class="person-bio">Conseil d'Administration</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- 2. COMITÉ D'ADMISSION & ÉQUIPE SOCIO-ÉDUCATIVE -->
+          <div class="team-group">
+            <div class="team-group-head">
+              <h3>Le Comité d'Admission & l'Équipe Socio-Éducative</h3>
+              <span class="pill pill-accent">Accompagnement des jeunes</span>
+            </div>
+            <div class="people-grid">
+              <article class="person-card">
+                <div class="person-photo-wrap">
+                  <div class="person-monogram">
+                    <div class="person-medallion">AG</div>
+                    <span class="person-badge-sub">Admission</span>
+                  </div>
+                  <img src="assets/conseil/anne.geerinckx.png" onerror="this.style.display='none'" alt="Portrait d'Anne Geerinckx" />
+                </div>
+                <div class="person-body">
+                  <h4 class="person-name">Anne Geerinckx</h4>
+                  <span class="person-role">Comité d'Admission</span>
+                  <p class="person-bio">Secrétaire du CA & coordination des admissions</p>
+                </div>
+              </article>
+
+              <article class="person-card">
+                <div class="person-photo-wrap">
+                  <div class="person-monogram">
+                    <div class="person-medallion">MB</div>
+                    <span class="person-badge-sub">Comité</span>
+                  </div>
+                  <img src="assets/conseil/Marguerite-Berton.jpg" onerror="this.style.display='none'" alt="Portrait de Marguerite Berton" />
+                </div>
+                <div class="person-body">
+                  <h4 class="person-name">Marguerite Berton</h4>
+                  <span class="person-role">Comité & Accompagnement</span>
+                  <p class="person-bio">Suivi et soutien aux projets d'autonomisation des jeunes</p>
+                </div>
+              </article>
+
+              <article class="person-card">
+                <div class="person-photo-wrap">
+                  <div class="person-monogram">
+                    <div class="person-medallion">NR</div>
+                    <span class="person-badge-sub">Comité</span>
+                  </div>
+                  <img src="assets/conseil/Nathalie-Royer-240x240.jpg" onerror="this.style.display='none'" alt="Portrait de Nathalie Royer" />
+                </div>
+                <div class="person-body">
+                  <h4 class="person-name">Nathalie Royer</h4>
+                  <span class="person-role">Comité & Accompagnement</span>
+                  <p class="person-bio">Accompagnement et développement du réseau solidaire</p>
+                </div>
+              </article>
+
+              <article class="person-card">
+                <div class="person-photo-wrap">
+                  <div class="person-monogram">
+                    <div class="person-medallion">EV</div>
+                    <span class="person-badge-sub">Socio-éducatif</span>
+                  </div>
+                </div>
+                <div class="person-body">
+                  <h4 class="person-name">Elisabeth Van Meenen</h4>
+                  <span class="person-role">Équipe socio-éducative & Admission</span>
+                  <p class="person-bio">Ex-Directrice de la maison d'accueil Les Petits Sapins (Uccle)</p>
+                </div>
+              </article>
+
+              <article class="person-card">
+                <div class="person-photo-wrap">
+                  <div class="person-monogram">
+                    <div class="person-medallion">YW</div>
+                    <span class="person-badge-sub">Socio-éducatif</span>
+                  </div>
+                </div>
+                <div class="person-body">
+                  <h4 class="person-name">Yves Worme</h4>
+                  <span class="person-role">Équipe socio-éducative & Admission</span>
+                  <p class="person-bio">Ex-Éducateur de la maison d'accueil Les Petits Sapins (Uccle)</p>
+                </div>
+              </article>
+
+              <article class="person-card">
+                <div class="person-photo-wrap">
+                  <div class="person-monogram">
+                    <div class="person-medallion">YM</div>
+                    <span class="person-badge-sub">Admission</span>
+                  </div>
+                </div>
+                <div class="person-body">
+                  <h4 class="person-name">Yveline Malherbe</h4>
+                  <span class="person-role">Comité d'Admission</span>
+                  <p class="person-bio">Évaluation et suivi des candidatures des jeunes</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- 3. COMITÉ IMMOBILIER -->
+          <div class="team-group">
+            <div class="team-group-head">
+              <h3>Le Comité Immobilier</h3>
+              <span class="pill pill-success">Développement 13 → 30 chambres</span>
+            </div>
+            <div class="people-grid">
+              <article class="person-card">
+                <div class="person-photo-wrap">
+                  <div class="person-monogram">
+                    <div class="person-medallion">PG</div>
+                    <span class="person-badge-sub">Comité Immobilier</span>
+                  </div>
+                  <img src="assets/conseil/peter.gangsted.png" onerror="this.style.display='none'" alt="Portrait de Peter Gangsted" />
+                </div>
+                <div class="person-body">
+                  <h4 class="person-name">Peter Gangsted</h4>
+                  <span class="person-role">Comité Immobilier</span>
+                  <p class="person-bio">Recherche et gestion des habitations solidaires</p>
+                </div>
+              </article>
+
+              <article class="person-card">
+                <div class="person-photo-wrap">
+                  <div class="person-monogram">
+                    <div class="person-medallion">AG</div>
+                    <span class="person-badge-sub">Comité Immobilier</span>
+                  </div>
+                  <img src="assets/conseil/anne.geerinckx.png" onerror="this.style.display='none'" alt="Portrait d'Anne Geerinckx" />
+                </div>
+                <div class="person-body">
+                  <h4 class="person-name">Anne Geerinckx</h4>
+                  <span class="person-role">Comité Immobilier</span>
+                  <p class="person-bio">Coordination locative et relations propriétaires</p>
+                </div>
+              </article>
+
+              <article class="person-card">
+                <div class="person-photo-wrap">
+                  <div class="person-monogram">
+                    <div class="person-medallion">FB</div>
+                    <span class="person-badge-sub">Comité Immobilier</span>
+                  </div>
+                  <img src="assets/conseil/francoiscandenbosch.png" onerror="this.style.display='none'" alt="Portrait de François van den Bosch" />
+                </div>
+                <div class="person-body">
+                  <h4 class="person-name">François van den Bosch</h4>
+                  <span class="person-role">Comité Immobilier</span>
+                  <p class="person-bio">Développement et suivi technique des logements</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HISTORIQUE DU PROJET -->
+      <div class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Depuis 2015</span>
+            <h2 class="section-title">Historique du projet</h2>
+            <p class="section-lead">De l'initiative fondatrice du Rotary Club Wezembeek-Oppem à l'ouverture de l'appartement d'Ixelles en juin 2025.</p>
+          </div>
+
+          <div class="timeline">
+            <div class="timeline-item">
+              <span class="timeline-year">Juin 2025</span>
+              <h3 style="font-size:1.15rem; margin-bottom:6px;">Nouvel appartement à Ixelles (330 Av. de la Couronne)</h3>
+              <p style="color:var(--ink-secondary);">
+                Un nouvel appartement a été équipé au <strong>330 Avenue de la Couronne à Ixelles</strong> de manière à pouvoir accueillir <strong>3 jeunes filles</strong>.
+              </p>
+            </div>
+
+            <div class="timeline-item">
+              <span class="timeline-year">Décembre 2024</span>
+              <h3 style="font-size:1.15rem; margin-bottom:6px;">Nouveau Conseil d'Administration & stratégie de développement</h3>
+              <p style="color:var(--ink-secondary);">
+                Un nouveau Conseil d'Administration est nommé (Peter Gangsted, Anne Geerinckx, François van den Bosch, Jean De Beukelaer et Vincent Delwiche) avec à la clé une stratégie de développement du projet (objectif 30 chambres) et d'accompagnement socio-éducatif des jeunes.
+              </p>
+            </div>
+
+            <div class="timeline-item">
+              <span class="timeline-year">Début 2021</span>
+              <h3 style="font-size:1.15rem; margin-bottom:6px;">Ouverture de « Le 105 » à Woluwe-Saint-Pierre</h3>
+              <p style="color:var(--ink-secondary);">
+                <strong>« Le 105 »</strong> à Woluwe-Saint-Pierre permet d'accueillir <strong>quatre jeunes supplémentaires</strong> dans un cadre chaleureux et proche des transports.
+              </p>
+            </div>
+
+            <div class="timeline-item">
+              <span class="timeline-year">Fin 2020</span>
+              <h3 style="font-size:1.15rem; margin-bottom:6px;">Lauréat UCB Community Health Fund</h3>
+              <p style="color:var(--ink-secondary);">
+                Envole-Toi a été l'un des lauréats de l'appel à projets lancé par <strong>UCB Community Health Fund</strong>.
+              </p>
+            </div>
+
+            <div class="timeline-item">
+              <span class="timeline-year">5 décembre 2017 · Prix Rotary 2019</span>
+              <h3 style="font-size:1.15rem; margin-bottom:6px;">Visite de Sa Majesté la Reine Mathilde & Prix de la Citoyenneté</h3>
+              <p style="color:var(--ink-secondary);">
+                Le 5 décembre 2017, à l'occasion du <strong>125e anniversaire de la Société Royale Protectrice de l'Enfance (SRPE)</strong>, Sa Majesté la Reine Mathilde a visité Envole-Toi. L'ASBL Envole-Toi a également été lauréate 2019 du <strong>Prix ROTARY de la Citoyenneté</strong>.
+              </p>
+            </div>
+
+            <div class="timeline-item">
+              <span class="timeline-year">2015 – Début 2017</span>
+              <h3 style="font-size:1.15rem; margin-bottom:6px;">Création de l'ASBL & accueil dans « La Villa »</h3>
+              <p style="color:var(--ink-secondary);">
+                Créée en 2015 par le <strong>Rotary Club Wezembeek-Oppem</strong> (Moniteur belge du 09 septembre 2015), Envole-Toi accueille ses <strong>quatre premiers jeunes début 2017 dans « La Villa » à Wezembeek-Oppem</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 3 : CANDIDATURES DES JEUNES (DOSSIERS OFFICIELS PARTIE 1 & PARTIE 2)
+         ====================================================================== -->
+    <section id="tab-candidatures" class="tab-panel" aria-labelledby="cand-title">
+      <div class="page-banner">
+        <div class="container">
+          <span class="eyebrow">Autonomisation</span>
+          <h1 id="cand-title">Candidatures des jeunes</h1>
+          <p>Complétez en ligne les documents officiels du dossier de candidature (<strong>Partie 1</strong> : Lettre de motivation, Projet individuel et Charte ; <strong>Partie 2</strong> : Objectifs à atteindre en préparation au second entretien) et imprimez ou envoyez votre dossier à <strong>admissions@envole-toi.be</strong>.</p>
+        </div>
+      </div>
+
+      <!-- LES 10 DÉFIS DE L'AUTONOMISATION -->
+      <div class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Pourquoi Envole-Toi existe</span>
+            <h2 class="section-title">Force est de constater qu'un jeune a des difficultés à :</h2>
+            <p class="section-lead">Notre accompagnement quotidien de 3 ans vise précisément à t'aider à surmonter chacun de ces défis concrets.</p>
+          </div>
+
+          <div class="challenge-grid">
+            <div class="challenge-item"><span class="challenge-num">1</span><span>Trouver un logement avec un loyer accessible dans une commune proche de ton établissement scolaire et payer une garantie locative avant d'y entrer.</span></div>
+            <div class="challenge-item"><span class="challenge-num">2</span><span>Acquérir le mobilier et l'équipement ménager.</span></div>
+            <div class="challenge-item"><span class="challenge-num">3</span><span>Gérer seul(e) le budget reçu du CPAS.</span></div>
+            <div class="challenge-item"><span class="challenge-num">4</span><span>Se présenter auprès des administrations et gérer sa situation administrative.</span></div>
+            <div class="challenge-item"><span class="challenge-num">5</span><span>Poursuivre sa scolarité en assistant aux cours et en étudiant aussi à domicile.</span></div>
+            <div class="challenge-item"><span class="challenge-num">6</span><span>Veiller à l'entretien du logement et des vêtements.</span></div>
+            <div class="challenge-item"><span class="challenge-num">7</span><span>Effectuer les achats quotidiens et se nourrir sainement.</span></div>
+            <div class="challenge-item"><span class="challenge-num">8</span><span>Se détendre au travers d'un sport, d'un loisir.</span></div>
+            <div class="challenge-item"><span class="challenge-num">9</span><span>Gérer sa mobilité au quotidien.</span></div>
+            <div class="challenge-item"><span class="challenge-num">10</span><span>Se faire un réseau d'amis fiables.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DOSSIERS OFFICIELS PARTIE 1 & PARTIE 2 -->
+      <div class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Dossiers officiels ASBL Envole-Toi</span>
+            <h2 class="section-title">Compléter votre dossier de candidature</h2>
+            <p class="section-lead">Sélectionnez la <strong>Partie 1</strong> (première demande : lettre de motivation, projet individuel et charte) ou la <strong>Partie 2</strong> (objectifs à atteindre, à envoyer au moins 8 jours avant le second entretien).</p>
+          </div>
+
+          <div class="dossier-switcher" role="tablist">
+            <button type="button" class="dossier-tab-btn active" id="dossierBtn1" onclick="switchDossierPart(1)">
+              <span class="pill pill-primary" style="align-self:flex-start;">Étape 1 · Première demande</span>
+              <strong>Candidature — Partie 1</strong>
+              <span>Lettre de motivation (avec signatures référent & directeur), Projet individuel et Charte (Règlement d'ordre intérieur).</span>
+            </button>
+
+            <button type="button" class="dossier-tab-btn" id="dossierBtn2" onclick="switchDossierPart(2)">
+              <span class="pill pill-accent" style="align-self:flex-start;">Étape 2 · Préparation au 2e entretien</span>
+              <strong>Candidature — Partie 2 (Objectifs)</strong>
+              <span>Grille des 5 domaines de compétences (-1 / 0 / 1), objectifs, difficultés et observations de l'éducateur-référent.</span>
+            </button>
+          </div>
+
+          <!-- ================================================================
+               PARTIE 1 : LETTRE DE MOTIVATION + PROJET INDIVIDUEL + CHARTE
+               ================================================================ -->
+          <div id="dossierPart1Panel" class="card">
+            <div style="background:var(--bg-subtle); border:1px solid var(--border); border-radius:var(--radius-sm); padding:16px 18px; margin-bottom:20px;">
+              <strong style="display:block; font-size:1rem; margin-bottom:8px; color:var(--ink-main);">Procédure officielle — Demande de candidature pour le projet « Envole-Toi » :</strong>
+              <ol style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:6px; font-size:0.92rem; color:var(--ink-secondary);">
+                <li>Le·la jeune qui demande à adhérer au projet « Envole-Toi » se sert du modèle ci-dessous pour <strong>rédiger à la main une belle lettre de motivation</strong>. <em>Attention : la lettre doit impérativement être contresignée par le référent et le directeur de l'institution.</em></li>
+                <li>Le·la jeune devra aussi compléter la deuxième page intitulée <strong>« Projet individuel »</strong>.</li>
+                <li>Le·la jeune lira attentivement la <strong>Charte</strong>, c'est-à-dire notre règlement d'ordre intérieur. Il·elle la datera et la signera.</li>
+                <li>Lorsque les trois documents sont prêts (la lettre de motivation manuscrite, le projet individuel et la charte), il·elle devra les scanner et envoyer le tout par e-mail à <a class="inline-link" href="mailto:admissions@envole-toi.be">admissions@envole-toi.be</a>.</li>
+              </ol>
+            </div>
+
+            <div class="subdoc-tabs no-print">
+              <button type="button" class="subdoc-btn active" id="p1SubBtn1" onclick="switchP1Subdoc(1)">1. Modèle Lettre de motivation</button>
+              <button type="button" class="subdoc-btn" id="p1SubBtn2" onclick="switchP1Subdoc(2)">2. Projet individuel</button>
+              <button type="button" class="subdoc-btn" id="p1SubBtn3" onclick="switchP1Subdoc(3)">3. Charte (Règlement d'ordre intérieur)</button>
+            </div>
+
+            <!-- SUBDOC 1: LETTRE DE MOTIVATION -->
+            <div id="p1Subdoc1">
+              <div class="letter-sheet">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                  <span class="pill pill-primary">Document 1 / 3 · À recopier à la main & faire contresigner</span>
+                  <span style="font-size:0.82rem; color:var(--ink-muted);">À l'attention du responsable du Groupe Admissions</span>
+                </div>
+
+                <div class="letter-header-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="p1Nom">Nom - prénom *</label>
+                    <input class="form-input" id="p1Nom" placeholder="Nom et prénom du candidat" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="p1LieuDate">Lieu, date *</label>
+                    <input class="form-input" id="p1LieuDate" placeholder="Ex. Bruxelles, le 03/12/2026" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="p1Adresse">Adresse actuelle</label>
+                    <input class="form-input" id="p1Adresse" placeholder="Rue, numéro, code postal, commune" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="p1Tel">Téléphone</label>
+                    <input class="form-input" id="p1Tel" type="tel" placeholder="+32 4XX XX XX XX" />
+                  </div>
+                  <div class="form-group full">
+                    <label class="form-label" for="p1NaissanceAge">Date de naissance et âge</label>
+                    <input class="form-input" id="p1NaissanceAge" placeholder="Ex. 14/04/2008 — 18 ans" />
+                  </div>
+                </div>
+
+                <div style="font-size:0.95rem; color:var(--ink-main); padding:10px 14px; background:var(--bg-surface); border-radius:var(--radius-sm); border:1px solid var(--border);">
+                  <strong>Objet : Candidature pour le projet « Envole-Toi ».</strong><br /><br />
+                  Madame, Monsieur,<br />
+                  Je vous adresse ma candidature pour intégrer le projet d'accueil « Envole-Toi ».
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="p1Point1">1. Explication de qui tu es et de ta situation actuelle *</label>
+                  <textarea class="form-textarea" id="p1Point1" placeholder="Présente-toi, ton parcours en institution, ta scolarité ou formation actuelle..."></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="p1Point2">2. Explication de ce qui te motive pour intégrer le projet « Envole-Toi » *</label>
+                  <textarea class="form-textarea" id="p1Point2" placeholder="Explique pourquoi tu souhaites rejoindre une colocation encadrée Envole-Toi..."></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="p1Point3">3. Délai où tu aimerais pouvoir intégrer le projet et pourquoi *</label>
+                  <textarea class="form-textarea" id="p1Point3" placeholder="Indique à partir de quelle date ou période tu souhaiterais intégrer le logement et pourquoi..."></textarea>
+                </div>
+
+                <p style="font-size:0.92rem; color:var(--ink-secondary); font-style:italic;">
+                  Dans l'attente de votre réponse, je vous prie d'agréer, Madame, Monsieur, l'expression de mes sentiments distingués.
+                </p>
+
+                <div class="signature-triple">
+                  <div class="sig-box">
+                    <strong>Prénom et Nom du candidat</strong>
+                    <span>Signature du candidat</span>
+                  </div>
+                  <div class="sig-box">
+                    <strong>Prénom et Nom du référent du candidat</strong>
+                    <span>Signature obligatoire du référent</span>
+                  </div>
+                  <div class="sig-box">
+                    <strong>Prénom et Nom du directeur de l'institution</strong>
+                    <span>Signature obligatoire du directeur</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SUBDOC 2: LE PROJET INDIVIDUEL -->
+            <div id="p1Subdoc2" style="display:none;">
+              <div class="letter-sheet">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                  <span class="pill pill-accent">Document 2 / 3 · Le Projet individuel (tous les points doivent être complétés)</span>
+                </div>
+
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="piNom">Prénom et nom *</label>
+                    <input class="form-input" id="piNom" placeholder="Prénom et nom du jeune" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="piEmail">Adresse e-mail *</label>
+                    <input class="form-input" id="piEmail" type="email" placeholder="prenom.nom@exemple.be" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="piBirth">Date de naissance *</label>
+                    <input class="form-input" id="piBirth" type="date" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="piDate">Date de rédaction *</label>
+                    <input class="form-input" id="piDate" type="date" />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Voici mes 3 points forts qui me permettront de réussir mon autonomie :</label>
+                  <input class="form-input" id="piForce1" placeholder="1) Premier point fort..." style="margin-bottom:8px;" />
+                  <input class="form-input" id="piForce2" placeholder="2) Deuxième point fort..." style="margin-bottom:8px;" />
+                  <input class="form-input" id="piForce3" placeholder="3) Troisième point fort..." />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Après avoir réfléchi à mes études (ou à mon travail), à ma situation familiale, ma vie sociale et mes loisirs, mon caractère, mes connaissances en général, voici les 3 défis que je dois relever pour réussir mon autonomie :</label>
+                  <input class="form-input" id="piDefi1" placeholder="1) Premier défi à relever..." style="margin-bottom:8px;" />
+                  <input class="form-input" id="piDefi2" placeholder="2) Deuxième défi à relever..." style="margin-bottom:8px;" />
+                  <input class="form-input" id="piDefi3" placeholder="3) Troisième défi à relever..." />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Voici ce que je compte faire pour réussir chacun de ces 3 défis :</label>
+                  <input class="form-input" id="piActionDefi1" placeholder="Défi 1 : Actions concrètes..." style="margin-bottom:8px;" />
+                  <input class="form-input" id="piActionDefi2" placeholder="Défi 2 : Actions concrètes..." style="margin-bottom:8px;" />
+                  <input class="form-input" id="piActionDefi3" placeholder="Défi 3 : Actions concrètes..." />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Ayant lu la Charte d'Envole-Toi, j'aurai le plus de difficultés à respecter les points suivants :</label>
+                  <input class="form-input" id="piCharteDiff1" placeholder="1) Point de la Charte le plus difficile..." style="margin-bottom:8px;" />
+                  <input class="form-input" id="piCharteDiff2" placeholder="2) Deuxième point de la Charte..." style="margin-bottom:8px;" />
+                  <input class="form-input" id="piCharteDiff3" placeholder="3) Troisième point de la Charte..." />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Voici ce que je compte mettre en place pour m'aider à respecter ces points et éviter un renvoi :</label>
+                  <input class="form-input" id="piCharteSol1" placeholder="Point 1) Ce que je mets en place..." style="margin-bottom:8px;" />
+                  <input class="form-input" id="piCharteSol2" placeholder="Point 2) Ce que je mets en place..." style="margin-bottom:8px;" />
+                  <input class="form-input" id="piCharteSol3" placeholder="Point 3) Ce que je mets en place..." />
+                </div>
+              </div>
+            </div>
+
+            <!-- SUBDOC 3: LA CHARTE (RÈGLEMENT D'ORDRE INTÉRIEUR) -->
+            <div id="p1Subdoc3" style="display:none;">
+              <div class="letter-sheet">
+                <div>
+                  <span class="pill pill-primary" style="margin-bottom:8px;">Document 3 / 3 · Règlement d'ordre intérieur</span>
+                  <h3 style="font-size:1.35rem; margin-bottom:6px;">Bienvenue dans le projet « Envole-Toi »</h3>
+                  <p style="font-size:0.93rem; color:var(--ink-secondary);">Ce règlement vise à garantir une cohabitation harmonieuse et un cadre de vie respectueux pour tous.</p>
+                </div>
+
+                <div class="charte-block">
+                  <h4>1. Obligations contractuelles et logistiques</h4>
+                  <ul class="charte-list">
+                    <li>Respecter les termes du bail et mettre tout en œuvre pour l'assumer financièrement.</li>
+                    <li>Assister aux réunions hebdomadaires, les <strong>mercredis</strong>, avec les accompagnateurs (référents, assistants sociaux, etc.), sauf empêchement valable. Dans ce cas, prévenir à temps les personnes concernées.</li>
+                    <li>Participer aux repas communs (organisés 3-4 fois par an) et à la vie journalière.</li>
+                    <li>Le Conseil d'Administration réunira tous les jeunes 3 fois par an : en mars, avril, septembre et décembre. Participer à ces moments.</li>
+                    <li>L'ASBL possède un double des clés de l'immeuble et de la chambre. Elle s'engage à ne les utiliser qu'en cas de :
+                      <ul>
+                        <li>Force majeure.</li>
+                        <li>Absence prolongée sans nouvelles.</li>
+                        <li>Comportements inadéquats (avec intervention policière si nécessaire).</li>
+                      </ul>
+                    </li>
+                    <li>Il est formellement interdit de dupliquer les clés. En cas de perte, les frais de remplacement seront à la charge du responsable.</li>
+                    <li>Respecter sa chambre, les espaces communs, les meubles et appareils mis à disposition (les éventuels dégâts seront portés à la charge du ou des responsables identifiés, ou à défaut partagés entre tous les résidents).</li>
+                    <li>Tenir les lieux propres et bien entretenus. En cas de non-respect, un service de nettoyage pourra être facturé aux résidents.</li>
+                    <li>En cas de panne ou problème (fuite d'eau, etc.), informer immédiatement un responsable de l'ASBL. À défaut, les réparations seront à la charge des résidents.</li>
+                    <li>Faire attention à sa consommation d'énergie (eau, électricité, chauffage). Ces dépenses sont à charge via un forfait. Un décompte annuel est établi lors du renouvellement du bail (facture complémentaire en cas de dépassement, remboursement en cas de consommation inférieure à la provision).</li>
+                    <li>Tout ce qui est illégal (drogues, armes, etc.) est strictement interdit dans le logement.</li>
+                  </ul>
+                </div>
+
+                <div class="charte-block">
+                  <h4>2. Règles de vie sociale</h4>
+                  <ul class="charte-list">
+                    <li>S'engager à adopter un rythme de vie en adéquation avec son occupation principale (scolarité, travail, recherche d'emploi) et son projet individuel.</li>
+                    <li>Maintenir une hygiène personnelle irréprochable.</li>
+                    <li>Si consommation d'alcool, veiller à modérer cette consommation. La vente d'alcool est interdite dans les immeubles de l'ASBL.</li>
+                    <li>Une cohabitation réussie suppose une présence régulière :
+                      <ul>
+                        <li>Rentrer dormir tous les soirs en semaine.</li>
+                        <li>Participer aux repas communs (organisés tous les mois) et à la vie journalière.</li>
+                        <li>Les lieux communs sont des lieux partagés avec les autres locataires : chacun est responsable d'y maintenir la propreté et une ambiance respectueuse.</li>
+                      </ul>
+                    </li>
+                    <li>Veiller à entretenir des relations de respect mutuel (y compris pour les opinions politiques et philosophiques). Aucune violence physique ne sera tolérée.</li>
+                    <li>Respecter les horaires de calme :
+                      <ul>
+                        <li><strong>22h – 7h</strong> en semaine.</li>
+                        <li><strong>22h – 10h</strong> le week-end.</li>
+                      </ul>
+                    </li>
+                    <li>Il est formellement interdit de fumer dans tout le logement (chambre et espaces communs). Sortir à l'extérieur pour fumer.</li>
+                    <li>Descendre les poubelles aux jours et heures prévus par le règlement communal et respecter les consignes de tri des déchets.</li>
+                  </ul>
+                </div>
+
+                <div class="charte-block">
+                  <h4>3. Visiteurs et animaux</h4>
+                  <ul class="charte-list">
+                    <li>Ne pas recevoir plus de <strong>3 personnes</strong> en même temps.</li>
+                    <li>Être responsable de ses visiteurs. En cas de dégradation, vol ou bruit, assumer les éventuelles plaintes et dégâts occasionnés.</li>
+                    <li>Aucun hébergement n'est autorisé pour les visiteurs (pas de nuitée).</li>
+                    <li>Interdiction totale d'héberger des animaux domestiques (chats, chiens, oiseaux, rongeurs, reptiles, etc.), même temporairement.</li>
+                  </ul>
+                </div>
+
+                <div class="charte-block">
+                  <h4>4. Engagement, valeurs et sanctions progressives</h4>
+                  <ul class="charte-list">
+                    <li>Chaque résident est une personne importante : tout sera mis en œuvre par les accompagnateurs pour aider, dans la limite des capacités professionnelles et de la disponibilité.</li>
+                    <li>Possibilité de discuter de certains points du règlement lors des réunions des résidents et d'accompagner avec les proches (si souhaité) pour réussir la prise d'autonomie.</li>
+                    <li><strong>En cas de non-respect des règles :</strong>
+                      <ul>
+                        <li>1) Un avertissement oral. Si le constat persiste, une seconde rencontre sera organisée afin d'évaluer la situation et d'en tirer les premières conclusions.</li>
+                        <li>2) Un avertissement écrit sera remis en main propre.</li>
+                        <li>3) L'avertissement sera communiqué au Conseil d'Administration.</li>
+                        <li>4) La remise en question du projet au sein de l'ASBL, voire une exclusion du logement, pourra être prononcée.</li>
+                      </ul>
+                    </li>
+                  </ul>
+                </div>
+
+                <div style="background:var(--bg-surface); border:1px solid var(--border-strong); border-radius:var(--radius-sm); padding:16px;">
+                  <label style="display:flex; align-items:flex-start; gap:10px; font-size:0.94rem; cursor:pointer;">
+                    <input type="checkbox" id="charteAgree" style="margin-top:4px; width:18px; height:18px;" />
+                    <span>Je soussigné(e) <strong id="charteSignerPreview">____________________</strong> m'engage sur l'honneur à respecter et appliquer ce règlement. <em>(Date & signature du résident requises sur l'exemplaire imprimé/scanné)</em></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="no-print" style="display:flex; flex-wrap:wrap; gap:12px; margin-top:20px; align-items:center; justify-content:space-between;">
+              <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                <button type="button" class="btn btn-primary" onclick="preparePartie1Recap()">Préparer l'envoi (Partie 1)</button>
+                <button type="button" class="btn btn-outline" onclick="printCurrentDossier(1)">Imprimer / Enregistrer en PDF</button>
+              </div>
+              <a class="inline-link" href="mailto:admissions@envole-toi.be?subject=Candidature%20Envole-Toi%20-%20Partie%201">Envoyer directement à admissions@envole-toi.be</a>
+            </div>
+          </div>
+
+          <!-- ================================================================
+               PARTIE 2 : OBJECTIFS À ATTEINDRE DANS LE PROJET « ENVOLE-TOI »
+               ================================================================ -->
+          <div id="dossierPart2Panel" class="card" style="display:none;">
+            <div style="background:var(--bg-subtle); border:1px solid var(--border); border-radius:var(--radius-sm); padding:16px 18px; margin-bottom:20px;">
+              <strong style="display:block; font-size:1rem; margin-bottom:6px; color:var(--ink-main);">Objectifs à atteindre dans le projet « Envole-Toi » (Préparation au second entretien)</strong>
+              <p style="font-size:0.92rem; color:var(--ink-secondary); margin-bottom:8px;">
+                En préparation au second entretien avec le groupe « Admissions », il est demandé à la candidate ou au candidat et à son éducateur-référent de compléter ce document et de l'envoyer par mail à <a class="inline-link" href="mailto:admissions@envole-toi.be">admissions@envole-toi.be</a> <strong>au moins huit jours avant l'entretien</strong>.
+              </p>
+              <div style="display:flex; flex-wrap:wrap; gap:10px; font-size:0.84rem;">
+                <span class="pill pill-warning">-1 = niveau non acquis</span>
+                <span class="pill pill-accent">0 = en voie d'acquisition</span>
+                <span class="pill pill-success">1 = acquis</span>
+              </div>
+            </div>
+
+            <div class="form-grid" style="margin-bottom:20px;">
+              <div class="form-group">
+                <label class="form-label" for="p2PrenomJeune">Prénom du jeune *</label>
+                <input class="form-input" id="p2PrenomJeune" placeholder="Prénom du candidat ou de la candidate" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="p2Date">Date *</label>
+                <input class="form-input" id="p2Date" type="date" />
+              </div>
+            </div>
+
+            <!-- Dynamic container for the 5 official competency domains -->
+            <div id="partie2DomainsContainer"></div>
+
+            <!-- Conclusions finales éducateur-référent & Autorité de placement -->
+            <div class="domain-card" style="background:var(--bg-subtle);">
+              <div class="domain-header">
+                <h4>Synthèse finale de l'éducateur-référent & Autorité de placement</h4>
+              </div>
+              <div class="form-group" style="margin-bottom:14px;">
+                <label class="form-label" for="p2Conclusions">Conclusions de l'éducateur-référent :</label>
+                <textarea class="form-textarea" id="p2Conclusions" placeholder="Synthèse globale de l'éducateur-référent..."></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="p2Autorite">Conditions / objectifs à atteindre, décidés avec l'Autorité de placement :</label>
+                <textarea class="form-textarea" id="p2Autorite" placeholder="Précisez les éventuelles conditions ou objectifs fixés avec le SAJ / SPJ / Tribunal de la jeunesse..."></textarea>
+              </div>
+            </div>
+
+            <div class="no-print" style="display:flex; flex-wrap:wrap; gap:12px; margin-top:20px; align-items:center; justify-content:space-between;">
+              <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                <button type="button" class="btn btn-primary" onclick="preparePartie2Recap()">Préparer l'envoi (Partie 2)</button>
+                <button type="button" class="btn btn-outline" onclick="printCurrentDossier(2)">Imprimer / Enregistrer en PDF</button>
+              </div>
+              <a class="inline-link" href="mailto:admissions@envole-toi.be?subject=Candidature%20Envole-Toi%20-%20Partie%202%20Objectifs">Envoyer à admissions@envole-toi.be (min. 8 jours avant l'entretien)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 4 : NOUS SOUTENIR
+         ====================================================================== -->
+    <section id="tab-soutenir" class="tab-panel" aria-labelledby="donate-title">
+      <div class="page-banner">
+        <div class="container">
+          <span class="eyebrow">Solidarité & Mécénat</span>
+          <h1 id="donate-title">Nous soutenir</h1>
+          <p>Envole-Toi fonctionne sur fonds propres grâce à votre générosité. Aidez-nous à porter notre offre de 13 à 30 chambres et à financer l'accompagnement socio-éducatif des jeunes.</p>
+        </div>
+      </div>
+
+      <!-- MODULE DE DON INTELLIGENT BELGE -->
+      <div class="section">
+        <div class="container">
+          <div class="donation-layout">
+            <div class="card">
+              <span class="eyebrow">Virement & Avantage fiscal belge</span>
+              <h2 style="font-size:1.55rem; margin-bottom:8px;">Calculer votre don & générer le QR Code</h2>
+              <p style="color:var(--ink-secondary); font-size:0.93rem; margin-bottom:18px;">
+                Tout don à partir de <strong>40 € par an</strong> via la <strong>Fédération Froidure</strong> est fiscalement déductible en Belgique (réduction d'impôt de 45 % sur le montant donné).
+              </p>
+
+              <div style="margin-bottom:14px;">
+                <label class="form-label" style="display:block; margin-bottom:8px;">1. Choisissez un montant (€)</label>
+                <div class="amount-chips">
+                  <button type="button" class="amount-chip" data-amount="25" onclick="selectDonationAmount(25)">25 €</button>
+                  <button type="button" class="amount-chip active" data-amount="40" onclick="selectDonationAmount(40)">40 €</button>
+                  <button type="button" class="amount-chip" data-amount="60" onclick="selectDonationAmount(60)">60 €</button>
+                  <button type="button" class="amount-chip" data-amount="100" onclick="selectDonationAmount(100)">100 €</button>
+                  <button type="button" class="amount-chip" data-amount="250" onclick="selectDonationAmount(250)">250 €</button>
+                </div>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="customAmount">Montant personnalisé (€)</label>
+                    <input class="form-input" id="customAmount" type="number" min="1" step="1" value="40" oninput="onCustomAmountInput()" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="donationChannel">Compte bénéficiaire</label>
+                    <select class="form-select" id="donationChannel" onchange="updateDonationUI()">
+                      <option value="froidure">Fédération Froidure (Déductible ≥ 40 €)</option>
+                      <option value="direct">Envole-Toi ASBL (Don direct)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group" id="nissGroup" style="margin-bottom:14px;">
+                <label class="form-label" for="donorNiss">Votre Numéro de Registre National (obligation légale pour l'attestation fiscale)</label>
+                <input class="form-input" id="donorNiss" placeholder="Ex. 85.04.12-123.45" oninput="updateDonationUI()" />
+                <span class="form-hint">Conformément à la législation fiscale belge (SPF Finances), votre numéro national est requis dans la communication pour établir l'attestation fiscale. Il n'est pas enregistré sur ce site.</span>
+              </div>
+
+              <div class="tax-banner" id="taxBanner"></div>
+
+              <div style="margin-top:16px;">
+                <label class="form-label" style="display:block; margin-bottom:6px;">Coordonnées bancaires à utiliser</label>
+                <div class="iban-box">
+                  <div>
+                    <div style="font-size:0.78rem; color:var(--ink-muted); font-weight:600;" id="ibanBeneficiaryLabel">Fédération Froidure (compte dédié)</div>
+                    <div class="iban-code" id="ibanValue">BE33 2100 3989 5546</div>
+                  </div>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="copyText(document.getElementById('ibanValue').textContent, 'IBAN copié !')">Copier l'IBAN</button>
+                </div>
+
+                <div class="iban-box">
+                  <div style="min-width:0; flex:1;">
+                    <div style="font-size:0.78rem; color:var(--ink-muted); font-weight:600;">Communication obligatoire</div>
+                    <div class="iban-code" style="font-size:0.94rem;" id="commValue">Soutien Envole-toi + votre numéro national</div>
+                  </div>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="copyText(document.getElementById('commValue').textContent, 'Communication copiée !')">Copier</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- LIVE EPC QR CODE PANEL -->
+            <div class="card qr-panel">
+              <span class="pill pill-primary">Virement instantané · Apps bancaires belges</span>
+              <h3 style="font-size:1.32rem;">Scanner avec votre app bancaire</h3>
+              <p style="font-size:0.88rem; color:var(--ink-secondary); max-width:34ch;">
+                Scannez ce QR Code SEPA (norme EPC) depuis BNP Paribas Fortis, ING, KBC, Belfius ou Argenta pour pré-remplir automatiquement le virement.
+              </p>
+
+              <div class="qr-frame" id="epcQrContainer" aria-label="QR Code de paiement bancaire SEPA"></div>
+
+              <div style="width:100%; background:var(--bg-subtle); border-radius:var(--radius-sm); padding:12px 14px; text-align:left; font-size:0.83rem; color:var(--ink-secondary);">
+                <div><strong>Bénéficiaire :</strong> <span id="qrSummaryName">Fédération Froidure</span></div>
+                <div><strong>Montant :</strong> <span id="qrSummaryAmount">40,00 €</span></div>
+                <div><strong>IBAN :</strong> <span id="qrSummaryIban">BE33 2100 3989 5546</span></div>
+                <div><strong>Communication :</strong> <span id="qrSummaryComm">Soutien Envole-toi</span></div>
+              </div>
+
+              <p style="font-size:0.78rem; color:var(--ink-muted);">
+                Pour un don direct sans attestation fiscale : compte ASBL Envole-Toi <strong>BE57 3630 3801 3835</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AUTRES FORMES DE SOUTIEN & PROPRIÉTAIRES -->
+      <div class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Objectif 13 → 30 chambres</span>
+            <h2 class="section-title">Comment soutenir autrement ?</h2>
+            <p class="section-lead">Au-delà du don financier, vous pouvez contribuer directement à l'hébergement et au quotidien des jeunes.</p>
+          </div>
+
+          <div class="grid-3" style="margin-bottom:28px;">
+            <article class="card">
+              <span class="pill pill-primary" style="margin-bottom:10px;">Immobilier solidaire</span>
+              <h3 style="font-size:1.2rem; margin-bottom:8px;">Location sociale ou mise à disposition</h3>
+              <p style="color:var(--ink-secondary); font-size:0.93rem;">
+                Aidez-nous à développer l'offre de logements (habitations de 5 à 6 unités max) par la <strong>location à tarif social</strong> ou la <strong>mise à disposition à titre gratuit</strong> de biens détenus par des tiers.
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="pill pill-accent" style="margin-bottom:10px;">Patrimoine</span>
+              <h3 style="font-size:1.2rem; margin-bottom:8px;">Legs immobilier ou financier</h3>
+              <p style="color:var(--ink-secondary); font-size:0.93rem;">
+                Soutenez durablement l'avenir des jeunes bruxellois sortant d'institution par l'<strong>octroi d'un legs immobilier</strong> ou testamentaire en faveur de l'ASBL.
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="pill pill-success" style="margin-bottom:10px;">Vie quotidienne</span>
+              <h3 style="font-size:1.2rem; margin-bottom:8px;">Équipe, mobilier & soins</h3>
+              <p style="color:var(--ink-secondary); font-size:0.93rem;">
+                Financez concrètement l'<strong>équipe socio-éducative</strong>, l'<strong>achat de mobilier</strong> pour les logements, les <strong>formations</strong> et les <strong>soins de santé</strong> des jeunes résidents.
+              </p>
+            </article>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:1.38rem; margin-bottom:6px;">Proposer un bien immobilier, un legs ou un partenariat</h3>
+            <p style="color:var(--ink-secondary); font-size:0.93rem; margin-bottom:18px;">Le Comité Immobilier (Peter Gangsted, Anne Geerinckx, François van den Bosch) vous recontactera en toute discrétion.</p>
+            <form id="propertyForm" onsubmit="submitPropertyOffer(event)">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="propName">Nom et prénom / Organisation *</label>
+                  <input class="form-input" id="propName" required placeholder="Votre nom complet" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="propEmail">E-mail ou téléphone *</label>
+                  <input class="form-input" id="propEmail" required placeholder="contact@exemple.be / +32 ..." />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="propType">Type de soutien envisagé *</label>
+                  <select class="form-select" id="propType">
+                    <option value="Location à tarif social">Location à tarif social</option>
+                    <option value="Mise à disposition à titre gratuit">Mise à disposition à titre gratuit</option>
+                    <option value="Legs immobilier">Renseignement sur un legs immobilier</option>
+                    <option value="Mécénat / Mobilier / Financement">Mécénat / Mobilier / Financement</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="propLocation">Commune du bien (si applicable)</label>
+                  <input class="form-input" id="propLocation" placeholder="Ex. Woluwe, Ixelles, Etterbeek..." />
+                </div>
+                <div class="form-group full">
+                  <label class="form-label" for="propDetails">Détails de votre proposition *</label>
+                  <textarea class="form-textarea" id="propDetails" required placeholder="Nombre de chambres estimé, disponibilités ou questions pour le Comité Immobilier..."></textarea>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary" style="margin-top:16px;">Préparer l'envoi au Comité Immobilier</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 5 : INFORMATIONS (VISITE DE LA REINE MATHILDE & ACTUALITÉS)
+         ====================================================================== -->
+    <section id="tab-informations" class="tab-panel" aria-labelledby="info-title">
+      <div class="page-banner">
+        <div class="container">
+          <span class="eyebrow">Actualités & Reconnaissance</span>
+          <h1 id="info-title">Informations</h1>
+          <p>Les étapes clés, distinctions et événements marquants de l'ASBL Envole-Toi, dont la visite de Sa Majesté la Reine Mathilde.</p>
+        </div>
+      </div>
+
+      <!-- VISITE ROYALE + CHRONOLOGIE OFFICIELLE DES INFORMATIONS -->
+      <div class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">5 décembre 2017 · Visite Royale</span>
+            <h2 class="section-title">Sa Majesté la Reine Mathilde en visite à Envole-Toi</h2>
+            <p class="section-lead">À l'occasion du 125e anniversaire de la Société Royale Protectrice de l'Enfance (SRPE), Sa Majesté la Reine Mathilde a rendu visite aux jeunes et à l'équipe d'Envole-Toi.</p>
+          </div>
+
+          <article class="royal-feature">
+            <div class="royal-media">
+              <img src="assets/informations/imagedereine1.jpg" onerror="this.style.display='none'" alt="Sa Majesté la Reine Mathilde en conversation avec les jeunes et Jean De Beukelaer, Président d’Envole-Toi" />
+              <div class="royal-caption">
+                Sa Majesté la Reine Mathilde en conversation avec les jeunes et Jean De Beukelaer, Président d’Envole-Toi.
+              </div>
+            </div>
+
+            <div class="royal-content">
+              <span class="pill pill-accent" style="align-self:flex-start;">125e anniversaire de la SRPE</span>
+              <h2>Un échange chaleureux autour de l'autonomie des jeunes</h2>
+              <p>
+                Le <strong>5 décembre 2017</strong>, à l'occasion du <strong>125e anniversaire de la Société Royale Protectrice de l'Enfance (SRPE)</strong>, <strong>Sa Majesté la Reine Mathilde</strong> a visité Envole-Toi.
+              </p>
+              <p>
+                Autour de la table, Sa Majesté la Reine Mathilde a échangé directement avec les jeunes résidents accueillis par l'association ainsi qu'avec <strong>Jean De Beukelaer</strong>, Président d'Envole-Toi, sur leur quotidien en colocation, leurs études et leur parcours vers la vie adulte.
+              </p>
+
+              <div class="royal-highlights">
+                <div class="royal-highlight-item">
+                  <strong>Date historique</strong>
+                  5 décembre 2017 · 125e anniversaire de la SRPE.
+                </div>
+                <div class="royal-highlight-item">
+                  <strong>Distinctions reçues</strong>
+                  Prix ROTARY de la Citoyenneté 2019 & Lauréat UCB Community Health Fund 2020.
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- TOUTES LES INFORMATIONS CHRONOLOGIQUES OFFICIELLES -->
+          <div class="section-head" style="margin-top:12px;">
+            <span class="eyebrow">Repères & Nouvelles</span>
+            <h2 class="section-title">Toutes les informations d'Envole-Toi</h2>
+            <p class="section-lead">Retrouvez l'ensemble des étapes marquantes de l'association, de l'ouverture de « La Villa » en 2017 à l'équipement du nouvel appartement d'Ixelles en juin 2025.</p>
+          </div>
+
+          <div class="info-feed-grid">
+            <article class="info-card highlight">
+              <span class="info-date">Juin 2025</span>
+              <h3 style="font-size:1.15rem;">Nouvel appartement équipé à Ixelles</h3>
+              <p>Un nouvel appartement a été équipé au <strong>330 Av de la Couronne à Ixelles</strong> de manière à pouvoir accueillir <strong>3 jeunes filles</strong>.</p>
+            </article>
+
+            <article class="info-card highlight">
+              <span class="info-date">Décembre 2024</span>
+              <h3 style="font-size:1.15rem;">Nomination d'un nouveau Conseil d'Administration</h3>
+              <p>Un nouveau Conseil d'Administration est nommé avec à la clé une stratégie de développement du projet et d'accompagnement socio-éducatif des jeunes.</p>
+            </article>
+
+            <article class="info-card">
+              <span class="info-date">Début 2021</span>
+              <h3 style="font-size:1.15rem;">Ouverture de « Le 105 » à Woluwe-Saint-Pierre</h3>
+              <p>« Le 105 » à Woluwe-Saint-Pierre permet d'accueillir quatre jeunes supplémentaires.</p>
+            </article>
+
+            <article class="info-card">
+              <span class="info-date">Fin 2020</span>
+              <h3 style="font-size:1.15rem;">Lauréat UCB Community Health Fund</h3>
+              <p>Envole-Toi a été l'un des lauréats de l'appel à projets lancé par <strong>UCB Community Health Fund</strong>.</p>
+            </article>
+
+            <article class="info-card">
+              <span class="info-date">Fin 2017 · Lauréat 2019</span>
+              <h3 style="font-size:1.15rem;">Prix ROTARY de la Citoyenneté</h3>
+              <p>L'asbl ENVOLE-TOI a été lauréate 2019 du <strong>Prix ROTARY de la Citoyenneté</strong>.</p>
+            </article>
+
+            <article class="info-card">
+              <span class="info-date">5 décembre 2017</span>
+              <h3 style="font-size:1.15rem;">Visite de Sa Majesté la Reine Mathilde</h3>
+              <p>À l'occasion du 125e anniversaire de la Société Royale Protectrice de l'Enfance (SRPE), Sa Majesté la Reine Mathilde a visité Envole-Toi.</p>
+            </article>
+
+            <article class="info-card">
+              <span class="info-date">Début 2017</span>
+              <h3 style="font-size:1.15rem;">Accueil des quatre premiers jeunes à « La Villa »</h3>
+              <p>Début 2017, les quatre premiers jeunes étaient accueillis dans <strong>« La Villa » à Wezembeek-Oppem</strong>.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Questions fréquentes</span>
+            <h2 class="section-title">Foire aux questions</h2>
+            <p class="section-lead">Filtrez par profil pour trouver rapidement l'information utile.</p>
+          </div>
+
+          <div class="filter-row" role="group" aria-label="Filtrer la FAQ">
+            <button type="button" class="filter-chip active" onclick="filterFaq('all', this)">Toutes les questions</button>
+            <button type="button" class="filter-chip" onclick="filterFaq('jeunes', this)">Jeunes candidats</button>
+            <button type="button" class="filter-chip" onclick="filterFaq('sociaux', this)">SRG / CPAS / Éducateurs</button>
+            <button type="button" class="filter-chip" onclick="filterFaq('donateurs', this)">Donateurs & Propriétaires</button>
+          </div>
+
+          <div class="faq-list" id="faqList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 6 : CONTACTS
+         ====================================================================== -->
+    <section id="tab-contacts" class="tab-panel" aria-labelledby="contact-title">
+      <div class="page-banner">
+        <div class="container">
+          <span class="eyebrow">Nous joindre</span>
+          <h1 id="contact-title">Contacts</h1>
+          <p>Une question sur les candidatures, un don, un partenariat ou la mise à disposition d'un logement ? Notre équipe est à votre écoute.</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="container">
+          <div class="grid-2" style="align-items:start;">
+            <div style="display:flex; flex-direction:column; gap:20px;">
+              <div class="card">
+                <span class="eyebrow">Siège social & Coordonnées officielles</span>
+                <h2 style="font-size:1.45rem; margin-bottom:14px;">ASBL ENVOLE-TOI</h2>
+                <div style="display:flex; flex-direction:column; gap:12px; font-size:0.95rem; color:var(--ink-secondary);">
+                  <div><strong>Adresse :</strong> 105 Rue François Gay, 1150 Bruxelles</div>
+                  <div><strong>Téléphone :</strong> <a class="inline-link" href="tel:+32475515290">+32 475 51 52 90</a></div>
+                  <div><strong>Secrétariat :</strong> <a class="inline-link" href="mailto:secretariat@envole-toi.be">secretariat@envole-toi.be</a></div>
+                  <div><strong>Admissions jeunes :</strong> <a class="inline-link" href="mailto:admissions@envole-toi.be">admissions@envole-toi.be</a></div>
+                  <div style="padding-top:12px; border-top:1px solid var(--border); font-size:0.86rem; color:var(--ink-muted);">
+                    <div><strong>Numéro d'entreprise :</strong> 636.793.221</div>
+                    <div><strong>Statuts :</strong> Publiés dans les annexes du Moniteur belge du 09 septembre 2015</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card" style="padding:14px;">
+                <div class="map-wrapper">
+                  <iframe
+                    title="Plan d'accès — 105 Rue François Gay, 1150 Bruxelles"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    src="https://www.openstreetmap.org/export/embed.html?bbox=4.4145%2C50.8240%2C4.4325%2C50.8345&amp;layer=mapnik&amp;marker=50.8292%2C4.4235">
+                  </iframe>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; padding-top:12px;">
+                  <span style="font-size:0.85rem; color:var(--ink-muted);">Woluwe-Saint-Pierre · 1150 Bruxelles</span>
+                  <a class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=105+Rue+Fran%C3%A7ois+Gay+1150+Bruxelles">Ouvrir dans Google Maps</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="eyebrow">Message direct</span>
+              <h2 style="font-size:1.45rem; margin-bottom:8px;">Nous écrire</h2>
+              <p style="color:var(--ink-secondary); font-size:0.93rem; margin-bottom:18px;">Choisissez le service concerné afin que votre demande soit orientée vers le bon interlocuteur.</p>
+
+              <form id="contactForm" onsubmit="submitContact(event)">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="ctName">Nom et prénom *</label>
+                    <input class="form-input" id="ctName" required placeholder="Votre nom" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="ctEmail">Adresse e-mail *</label>
+                    <input class="form-input" id="ctEmail" type="email" required placeholder="vous@exemple.be" />
+                  </div>
+                  <div class="form-group full">
+                    <label class="form-label" for="ctService">Service destinataire *</label>
+                    <select class="form-select" id="ctService">
+                      <option value="secretariat@envole-toi.be">Secrétariat général (secretariat@envole-toi.be)</option>
+                      <option value="admissions@envole-toi.be">Groupe Admissions — Candidatures (admissions@envole-toi.be)</option>
+                      <option value="secretariat@envole-toi.be">Comité Immobilier, Dons & Legs</option>
+                    </select>
+                  </div>
+                  <div class="form-group full">
+                    <label class="form-label" for="ctSubject">Objet *</label>
+                    <input class="form-input" id="ctSubject" required placeholder="Objet de votre message" />
+                  </div>
+                  <div class="form-group full">
+                    <label class="form-label" for="ctMessage">Message *</label>
+                    <textarea class="form-textarea" id="ctMessage" required placeholder="Écrivez votre message ici..."></textarea>
+                  </div>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;">
+                  <button type="submit" class="btn btn-primary">Préparer l'envoi</button>
+                  <a class="btn btn-outline" href="mailto:secretariat@envole-toi.be">Ouvrir mon client mail</a>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RECAP & EXPORT MODAL -->
+  <div class="modal-backdrop" id="recapModal" onclick="if(event.target===this) closeRecapModal()">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="recapModalTitle">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+        <h3 id="recapModalTitle" style="font-size:1.3rem;">Récapitulatif prêt à envoyer</h3>
+        <button type="button" class="icon-btn" onclick="closeRecapModal()" aria-label="Fermer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <p style="font-size:0.9rem; color:var(--ink-secondary);" id="recapModalHint">
+        Vous pouvez ouvrir directement votre messagerie, copier le texte complet ou télécharger le fichier récapitulatif.
+      </p>
+      <pre class="modal-pre" id="recapModalBody"></pre>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="copyRecapText()">Copier le texte</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="downloadRecapTxt()">Télécharger (.txt)</button>
+        <a class="btn btn-primary btn-sm" id="recapMailtoLink" href="mailto:admissions@envole-toi.be">Ouvrir dans mon e-mail</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="padding-top:0; margin-bottom:12px;">
+            <div class="brand-mark" style="background:#2A6149;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 7h.01"/><path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"/><path d="M10 18v3"/><path d="M14 17.75V21"/></svg>
+            </div>
+            <div class="brand-text">
+              <span class="brand-name" style="color:#FFFFFF;">ASBL Envole-Toi</span>
+              <span class="brand-sub" style="color:#F2BA82;">Parcours vers l'autonomie</span>
+            </div>
+          </div>
+          <p style="font-size:0.9rem; color:rgba(234,230,220,0.8); max-width:40ch;">
+            L'ASBL Envole-Toi aide les jeunes issu(e)s des services agréés de l'Aide à la jeunesse, dans leur parcours vers l'autonomie à Bruxelles.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Navigation</h4>
+          <ul class="footer-links">
+            <li><button onclick="navigateTo('accueil')">Accueil</button></li>
+            <li><button onclick="navigateTo('apropos')">À propos d'Envole-Toi</button></li>
+            <li><button onclick="navigateTo('candidatures')">Candidatures des jeunes</button></li>
+            <li><button onclick="navigateTo('soutenir')">Nous soutenir</button></li>
+            <li><button onclick="navigateTo('informations')">Informations</button></li>
+            <li><button onclick="navigateTo('contacts')">Contacts</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Coordonnées officielles</h4>
+          <ul class="footer-links" style="color:rgba(234,230,220,0.84);">
+            <li>105 Rue François Gay, 1150 Bruxelles</li>
+            <li>Numéro d'entreprise : 636.793.221</li>
+            <li>Moniteur belge : 09 septembre 2015</li>
+            <li><a href="tel:+32475515290">+32 475 51 52 90</a></li>
+            <li><a href="mailto:secretariat@envole-toi.be">secretariat@envole-toi.be</a></li>
+            <li><a href="mailto:admissions@envole-toi.be">admissions@envole-toi.be</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="footerYear">2026</span> ASBL Envole-Toi — Dignité · Respect · Éthique.</span>
+        <span>105 Rue François Gay, 1150 Bruxelles · BCE 636.793.221</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- TOAST NOTIFICATIONS -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script>
+    /* ========================================================================
+       OFFICIAL PARTIE 2 COMPETENCY DOMAINS (EXACT FROM PDF)
+       ======================================================================== */
+    const PARTIE2_DOMAINS = [
+      {
+        id: 'scolarite',
+        title: 'SCOLARITÉ',
+        hasDate: true,
+        items: [
+          "Arriver à l'heure à l'école",
+          "Ne pas avoir d'absences injustifiées",
+          "Étudier régulièrement",
+          "Avoir une méthode de travail efficace",
+          "Effectuer tous les travaux prévus à domicile",
+          "Savoir ce qu'il y a lieu de faire pour ne perdre pied en cas d'absence prolongée (autres élèves, éducateur de niveau, secrétariat...)",
+          "Évaluer son propre parcours scolaire et pouvoir le réorienter si nécessaire (PMS, SIEP, salon de l'étudiant...)",
+          "Pouvoir demander de l'aide pour comprendre un cours"
+        ]
+      },
+      {
+        id: 'quotidien',
+        title: 'VIE QUOTIDIENNE',
+        hasDate: false,
+        items: [
+          "Se lever seul",
+          "Avoir quelques connaissances en diététique afin de se nourrir sainement et régulièrement",
+          "Avoir une bonne hygiène corporelle",
+          "Effectuer les tâches ménagères dans sa chambre et dans les pièces communes (rangement, vaisselle, nettoyage, poubelles...)",
+          "Entretenir ses vêtements (lavage, séchage, repassage, rangement...)",
+          "Pouvoir prendre rendez-vous et se rendre chez le médecin, le dentiste...",
+          "Avoir la capacité de vivre avec d'autres jeunes, de les respecter et de pouvoir organiser la vie quotidienne commune",
+          "Être sensibilisé à la réduction des dépenses inutiles : eau, gaz, électricité, nourriture...",
+          "Être capable de faire des menus et une liste d'achats",
+          "Être capable de faire les achats de nourriture en achetant des produits de qualité tout en respectant un budget"
+        ]
+      },
+      {
+        id: 'finances',
+        title: 'GESTION DES FINANCES',
+        hasDate: false,
+        items: [
+          "Avoir un compte à vue et un compte épargne",
+          "Avoir une carte de débit",
+          "Pouvoir effectuer des virements, ordres permanents et domiciliations (home banking, app, self-service...)",
+          "Savoir établir un budget mensuel",
+          "Savoir établir un budget annuel",
+          "Suivre régulièrement ses dépenses (banque + cash)",
+          "Épargner régulièrement"
+        ]
+      },
+      {
+        id: 'admin',
+        title: 'DÉMARCHES ADMINISTRATIVES',
+        hasDate: false,
+        items: [
+          "Avoir une mutuelle et en comprendre les mécanismes",
+          "Connaître les démarches et les appliquer pour obtenir les remboursements de la mutuelle (commande de vignettes, remise des attestations...)",
+          "Avoir une carte d'identité, le document complémentaire avec l'adresse, le code PIN...",
+          "Avoir une copie de tous les documents importants dans un endroit sûr (carte d'identité, mutuelle, diplômes, assurances...)",
+          "Connaître le fonctionnement du CPAS",
+          "Savoir contacter et envoyer les documents à la bonne personne du CPAS (n° de téléphone + adresse e-mail)",
+          "Respecter les obligations fixées par le CPAS (rdv, documents, études, job d'étudiant...)",
+          "Connaître le fonctionnement de l'IPP, pouvoir accéder à sa déclaration pour la contrôler, la confirmer et l'envoyer",
+          "Connaître le fonctionnement des allocations familiales, compléter et renvoyer les documents imposés par la caisse"
+        ]
+      },
+      {
+        id: 'social',
+        title: 'VIE SOCIALE',
+        hasDate: false,
+        items: [
+          "Avoir un réseau externe suffisant",
+          "Avoir une activité externe (club sportif ou autre)",
+          "Trouver un job d'étudiant (obligation du CPAS un mois par an tant que le jeune a le statut d'étudiant)"
+        ]
+      }
+    ];
+
+    const FAQ_DATA = [
+      {
+        category: 'jeunes',
+        q: 'Qui peut introduire une candidature auprès d\'Envole-Toi ?',
+        a: 'Les jeunes majeur(e)s (ou sur le point d\'atteindre 18 ans) issu(e)s des services agréés de l\'Aide à la Jeunesse à Bruxelles (SRG, SAJ, SPJ), ayant élaboré un projet de vie (études, formation ou insertion professionnelle) et démontrant une réelle volonté de réussir leur autonomisation.'
+      },
+      {
+        category: 'jeunes',
+        q: 'Combien de temps dure l\'accueil et l\'accompagnement ?',
+        a: 'Le parcours au sein d\'Envole-Toi prévoit un accompagnement socio-éducatif personnalisé durant 3 années, mené par Elisabeth Van Meenen et Yves Worme, avec un logement en colocation de 3 à 5 personnes où chacun dispose de sa propre chambre et salle de bain.'
+      },
+      {
+        category: 'jeunes',
+        q: 'Quels documents faut-il envoyer pour la Partie 1 et la Partie 2 ?',
+        a: 'Pour la Partie 1 : la lettre de motivation manuscrite (contresignée par le référent et le directeur de l\'institution), le Projet individuel complété et la Charte datée et signée, envoyés à admissions@envole-toi.be. En préparation au second entretien (Partie 2), le jeune et son éducateur-référent complètent la grille des objectifs (-1 / 0 / 1) et l\'envoient au moins 8 jours avant l\'entretien.'
+      },
+      {
+        category: 'sociaux',
+        q: 'Un éducateur ou un CPAS peut-il accompagner le jeune dans sa demande ?',
+        a: 'Oui, tout à fait. Le référent du SRG, du SAJ ou du CPAS contresigne la lettre de motivation (Partie 1) et rédige ses observations sur les 5 domaines de compétences (Partie 2) afin de préparer l\'accueil avec le Groupe Admissions.'
+      },
+      {
+        category: 'sociaux',
+        q: 'Le logement est-il compatible avec un revenu d\'intégration sociale (RIS / CPAS) ?',
+        a: 'Oui. Les logements sont proposés à tarif social adapté aux ressources des jeunes (CPAS, bourse d\'études, contrat étudiant) et l\'équipe socio-éducative accompagne également la gestion du budget et les démarches administratives.'
+      },
+      {
+        category: 'donateurs',
+        q: 'Mon don est-il fiscalement déductible en Belgique ?',
+        a: 'Oui, à partir de 40 € cumulés par année civile lorsque le virement est effectué sur le compte dédié de la Fédération Froidure (BE33 2100 3989 5546) avec la communication « Soutien Envole-toi » suivie obligatoirement de votre Numéro de Registre National.'
+      },
+      {
+        category: 'donateurs',
+        q: 'Comment mettre un bien immobilier à disposition ou envisager un legs ?',
+        a: 'Notre Comité Immobilier étudie toute proposition de location à tarif social, de mise à disposition gratuite ou de legs immobilier pour atteindre notre objectif de 30 chambres. Utilisez le formulaire dédié dans l\'onglet « Nous soutenir » ou écrivez à secretariat@envole-toi.be.'
+      }
+    ];
+
+    let currentRecapFilename = 'envole-toi-document.txt';
+
+    function navigateTo(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById('tab-' + tabId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-link[data-tab]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+
+      if (tabId === 'soutenir') {
+        updateDonationUI();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      try {
+        history.replaceState(null, '', '#' + tabId);
+      } catch (e) {}
+    }
+
+    function openDrawer() {
+      document.getElementById('drawerBackdrop').classList.add('open');
+      document.getElementById('mobileDrawer').classList.add('open');
+      document.getElementById('mobileDrawer').setAttribute('aria-hidden', 'false');
+      document.getElementById('drawerOpenBtn').setAttribute('aria-expanded', 'true');
+      document.body.classList.add('no-scroll');
+    }
+
+    function closeDrawer() {
+      document.getElementById('drawerBackdrop').classList.remove('open');
+      document.getElementById('mobileDrawer').classList.remove('open');
+      document.getElementById('mobileDrawer').setAttribute('aria-hidden', 'true');
+      document.getElementById('drawerOpenBtn').setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('no-scroll');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeDrawer();
+        closeRecapModal();
+      }
+    });
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('envoletoi_theme', next);
+      syncThemeIcon(next);
+    }
+
+    function syncThemeIcon(theme) {
+      document.getElementById('themeIconSun').style.display = theme === 'dark' ? 'block' : 'none';
+      document.getElementById('themeIconMoon').style.display = theme === 'dark' ? 'none' : 'block';
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /* ========================================================================
+       FAQ RENDERER & TOGGLE
+       ======================================================================== */
+    function renderFaq(filter = 'all') {
+      const list = document.getElementById('faqList');
+      if (!list) return;
+      const items = filter === 'all' ? FAQ_DATA : FAQ_DATA.filter(i => i.category === filter);
+      list.innerHTML = items.map((item, idx) => `
+        <div class="faq-item ${idx === 0 ? 'open' : ''}">
+          <button type="button" class="faq-trigger" onclick="toggleFaqItem(this)" aria-expanded="${idx === 0 ? 'true' : 'false'}">
+            <span>${escapeHtml(item.q)}</span>
+            <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-body">${escapeHtml(item.a)}</div>
+        </div>
+      `).join('');
+    }
+
+    function toggleFaqItem(btn) {
+      const item = btn.parentElement;
+      const isOpen = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+
+    function filterFaq(cat, btnEl) {
+      document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderFaq(cat);
+    }
+
+    /* ========================================================================
+       CANDIDATURES PARTIE 1 & PARTIE 2 LOGIC
+       ======================================================================== */
+    function switchDossierPart(part) {
+      document.getElementById('dossierBtn1').classList.toggle('active', part === 1);
+      document.getElementById('dossierBtn2').classList.toggle('active', part === 2);
+      document.getElementById('dossierPart1Panel').style.display = part === 1 ? 'block' : 'none';
+      document.getElementById('dossierPart2Panel').style.display = part === 2 ? 'block' : 'none';
+    }
+
+    function switchP1Subdoc(sub) {
+      [1, 2, 3].forEach(i => {
+        document.getElementById('p1SubBtn' + i).classList.toggle('active', i === sub);
+        document.getElementById('p1Subdoc' + i).style.display = i === sub ? 'block' : 'none';
+      });
+      if (sub === 3) {
+        const nom = (document.getElementById('p1Nom').value || document.getElementById('piNom').value || '').trim();
+        document.getElementById('charteSignerPreview').textContent = nom || '____________________';
+      }
+    }
+
+    function renderPartie2Domains() {
+      const container = document.getElementById('partie2DomainsContainer');
+      if (!container) return;
+      container.innerHTML = PARTIE2_DOMAINS.map(dom => `
+        <div class="domain-card">
+          <div class="domain-header">
+            <h4>${escapeHtml(dom.title)}</h4>
+            <span class="pill pill-primary">${dom.items.length} compétences</span>
+          </div>
+          <div class="comp-table-wrap">
+            <table class="comp-table">
+              <thead>
+                <tr>
+                  <th style="width:42%;">Mes compétences</th>
+                  <th style="width:22%;">Mon niveau d'acquisition</th>
+                  <th style="width:36%;">J'écris ci-dessous, mes objectifs et mes difficultés pour y arriver</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${dom.items.map((comp, idx) => `
+                  <tr>
+                    <td><strong>${escapeHtml(comp)}</strong></td>
+                    <td>
+                      <select class="level-select" id="p2_${dom.id}_lvl_${idx}" aria-label="Niveau pour ${escapeHtml(comp)}">
+                        <option value="">— Choisir —</option>
+                        <option value="-1">-1 (non acquis)</option>
+                        <option value="0">0 (en voie d'acquisition)</option>
+                        <option value="1">1 (acquis)</option>
+                      </select>
+                    </td>
+                    <td>
+                      <input class="obj-input" id="p2_${dom.id}_obj_${idx}" placeholder="Objectifs et difficultés..." />
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+          <div class="form-grid">
+            <div class="form-group ${dom.hasDate ? '' : 'full'}">
+              <label class="form-label" for="p2_${dom.id}_obs">Observations de l'éducateur-référent (${escapeHtml(dom.title)}) :</label>
+              <textarea class="form-textarea" id="p2_${dom.id}_obs" style="min-height:74px;" placeholder="Observations de l'éducateur-référent..."></textarea>
+            </div>
+            ${dom.hasDate ? `
+              <div class="form-group">
+                <label class="form-label" for="p2_${dom.id}_date">Date :</label>
+                <input class="form-input" id="p2_${dom.id}_date" type="date" />
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function preparePartie1Recap() {
+      const nom = (document.getElementById('p1Nom').value || document.getElementById('piNom').value).trim() || 'Non renseigné';
+      const lieuDate = document.getElementById('p1LieuDate').value.trim() || 'Non renseigné';
+      const adresse = document.getElementById('p1Adresse').value.trim() || 'Non renseignée';
+      const tel = document.getElementById('p1Tel').value.trim() || 'Non renseigné';
+      const naiss = document.getElementById('p1NaissanceAge').value.trim() || 'Non renseigné';
+      const p1 = document.getElementById('p1Point1').value.trim();
+      const p2 = document.getElementById('p1Point2').value.trim();
+      const p3 = document.getElementById('p1Point3').value.trim();
+
+      const piEmail = document.getElementById('piEmail').value.trim();
+      const f1 = document.getElementById('piForce1').value.trim();
+      const f2 = document.getElementById('piForce2').value.trim();
+      const f3 = document.getElementById('piForce3').value.trim();
+      const d1 = document.getElementById('piDefi1').value.trim();
+      const d2 = document.getElementById('piDefi2').value.trim();
+      const d3 = document.getElementById('piDefi3').value.trim();
+      const ad1 = document.getElementById('piActionDefi1').value.trim();
+      const ad2 = document.getElementById('piActionDefi2').value.trim();
+      const ad3 = document.getElementById('piActionDefi3').value.trim();
+      const cd1 = document.getElementById('piCharteDiff1').value.trim();
+      const cd2 = document.getElementById('piCharteDiff2').value.trim();
+      const cd3 = document.getElementById('piCharteDiff3').value.trim();
+      const cs1 = document.getElementById('piCharteSol1').value.trim();
+      const cs2 = document.getElementById('piCharteSol2').value.trim();
+      const cs3 = document.getElementById('piCharteSol3').value.trim();
+      const charteOk = document.getElementById('charteAgree').checked ? 'Oui — Engagement confirmé' : 'À signer sur papier';
+
+      const text = [
+        'ASBL ENVOLE-TOI — DOSSIER DE CANDIDATURE (PARTIE 1)',
+        'À envoyer complété et signé à : admissions@envole-toi.be',
+        '========================================================================',
+        '1. LETTRE DE MOTIVATION',
+        'Nom - prénom : ' + nom,
+        'Lieu, date : ' + lieuDate,
+        'Adresse : ' + adresse + ' | Tél : ' + tel,
+        'Date de naissance et âge : ' + naiss,
+        '',
+        '1) Situation actuelle : ' + (p1 || '[À compléter]'),
+        '2) Motivation pour Envole-Toi : ' + (p2 || '[À compléter]'),
+        '3) Délai souhaité et pourquoi : ' + (p3 || '[À compléter]'),
+        '(Signatures requises : Candidat + Référent + Directeur de l\'institution)',
+        '',
+        '2. LE PROJET INDIVIDUEL',
+        'E-mail : ' + (piEmail || '[À compléter]'),
+        '3 points forts : 1) ' + f1 + ' | 2) ' + f2 + ' | 3) ' + f3,
+        '3 défis : 1) ' + d1 + ' | 2) ' + d2 + ' | 3) ' + d3,
+        'Actions pour réussir chaque défi : 1) ' + ad1 + ' | 2) ' + ad2 + ' | 3) ' + ad3,
+        '3 points de la Charte les plus difficiles : 1) ' + cd1 + ' | 2) ' + cd2 + ' | 3) ' + cd3,
+        'Mesures mises en place : 1) ' + cs1 + ' | 2) ' + cs2 + ' | 3) ' + cs3,
+        '',
+        '3. CHARTE (RÈGLEMENT D\'ORDRE INTÉRIEUR)',
+        'Engagement sur l\'honneur : ' + charteOk
+      ].join('\n');
+
+      openRecapModal(
+        'Dossier Candidature — Partie 1 (' + nom + ')',
+        'admissions@envole-toi.be',
+        'Candidature Envole-Toi - Partie 1 - ' + nom,
+        text,
+        'Envole-Toi-Candidature-Partie1.txt'
+      );
+    }
+
+    function preparePartie2Recap() {
+      const prenom = document.getElementById('p2PrenomJeune').value.trim() || 'Non renseigné';
+      const dateVal = document.getElementById('p2Date').value || 'Non renseignée';
+      const lines = [
+        'ASBL ENVOLE-TOI — CANDIDATURE PARTIE 2 : OBJECTIFS À ATTEINDRE',
+        'À envoyer à admissions@envole-toi.be au moins 8 jours avant le second entretien',
+        'Barème : -1 = non acquis | 0 = en voie d\'acquisition | 1 = acquis',
+        '========================================================================',
+        'Prénom du jeune : ' + prenom + ' | Date : ' + dateVal,
+        ''
+      ];
+
+      PARTIE2_DOMAINS.forEach(dom => {
+        lines.push('--- ' + dom.title + ' ---');
+        dom.items.forEach((comp, idx) => {
+          const lvl = document.getElementById(`p2_${dom.id}_lvl_${idx}`).value || '—';
+          const obj = document.getElementById(`p2_${dom.id}_obj_${idx}`).value.trim();
+          lines.push(`• [${lvl}] ${comp}${obj ? ' => ' + obj : ''}`);
+        });
+        const obs = document.getElementById(`p2_${dom.id}_obs`).value.trim();
+        lines.push('Observations éducateur-référent : ' + (obs || '[À compléter]'));
+        lines.push('');
+      });
+
+      lines.push('Conclusions de l\'éducateur-référent : ' + (document.getElementById('p2Conclusions').value.trim() || '[À compléter]'));
+      lines.push('Conditions / objectifs Autorité de placement : ' + (document.getElementById('p2Autorite').value.trim() || '[À compléter]'));
+
+      openRecapModal(
+        'Dossier Candidature — Partie 2 Objectifs (' + prenom + ')',
+        'admissions@envole-toi.be',
+        'Candidature Envole-Toi - Partie 2 Objectifs - ' + prenom,
+        lines.join('\n'),
+        'Envole-Toi-Candidature-Partie2.txt'
+      );
+    }
+
+    function printCurrentDossier(part) {
+      if (part === 1) {
+        // Reveal all 3 sub-documents of Partie 1 simultaneously before printing so the whole dossier prints cleanly
+        [1, 2, 3].forEach(i => {
+          document.getElementById('p1Subdoc' + i).style.display = 'block';
+        });
+      }
+      window.print();
+    }
+
+    /* ========================================================================
+       DONATIONS: BELGIAN TAX CALCULATOR & SEPA EPC QR GENERATOR
+       ======================================================================== */
+    function selectDonationAmount(amount) {
+      document.getElementById('customAmount').value = amount;
+      document.querySelectorAll('.amount-chip').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.amount) === amount);
+      });
+      document.getElementById('donationChannel').value = amount < 40 ? 'direct' : 'froidure';
+      updateDonationUI();
+    }
+
+    function onCustomAmountInput() {
+      const val = Math.max(1, Number(document.getElementById('customAmount').value) || 0);
+      document.querySelectorAll('.amount-chip').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.amount) === val);
+      });
+      updateDonationUI();
+    }
+
+    function updateDonationUI() {
+      const amount = Math.max(1, Number(document.getElementById('customAmount').value) || 40);
+      const channel = document.getElementById('donationChannel').value;
+      const niss = document.getElementById('donorNiss').value.trim();
+
+      const isFroidure = channel === 'froidure';
+      document.getElementById('nissGroup').style.display = isFroidure ? 'flex' : 'none';
+
+      const beneficiary = isFroidure ? 'Federation Froidure' : 'ASBL Envole-Toi';
+      const ibanDisplay = isFroidure ? 'BE33 2100 3989 5546' : 'BE57 3630 3801 3835';
+      const ibanRaw = ibanDisplay.replace(/\s+/g, '');
+
+      const commDisplay = isFroidure
+        ? (niss ? 'Soutien Envole-toi ' + niss : 'Soutien Envole-toi + votre numero national')
+        : 'Soutien Envole-Toi';
+      const commQr = isFroidure
+        ? (niss ? 'Soutien Envole-toi ' + niss : 'Soutien Envole-toi')
+        : 'Soutien Envole-Toi';
+
+      document.getElementById('ibanBeneficiaryLabel').textContent = isFroidure
+        ? 'Fédération Froidure (don fiscalement déductible dès 40 €)'
+        : 'ASBL Envole-Toi (compte direct)';
+      document.getElementById('ibanValue').textContent = ibanDisplay;
+      document.getElementById('commValue').textContent = commDisplay;
+
+      const taxBanner = document.getElementById('taxBanner');
+      if (isFroidure && amount >= 40) {
+        const taxRelief = amount * 0.45;
+        const netCost = amount - taxRelief;
+        taxBanner.innerHTML = `<strong>Avantage fiscal estimé (45 %) :</strong> votre don de <strong>${amount.toFixed(0)} €</strong> vous ouvre droit à une réduction d'impôt de <strong>${taxRelief.toFixed(2).replace('.', ',')} €</strong>. Il ne vous coûte réellement que <strong>${netCost.toFixed(2).replace('.', ',')} €</strong>.`;
+      } else if (isFroidure && amount < 40) {
+        taxBanner.innerHTML = `<strong>Information fiscale :</strong> la déductibilité fiscale s'applique à partir de <strong>40 € cumulés sur l'année</strong>. Vous pouvez augmenter le montant à 40 € ou choisir le compte direct Envole-Toi.`;
+      } else {
+        taxBanner.innerHTML = `<strong>Don direct à l'ASBL Envole-Toi :</strong> 100 % du montant soutient directement nos logements et l'accompagnement des jeunes (sans attestation fiscale ; sélectionnez Fédération Froidure dès 40 € pour la déductibilité).`;
+      }
+
+      document.getElementById('qrSummaryName').textContent = beneficiary;
+      document.getElementById('qrSummaryAmount').textContent = amount.toFixed(2).replace('.', ',') + ' €';
+      document.getElementById('qrSummaryIban').textContent = ibanDisplay;
+      document.getElementById('qrSummaryComm').textContent = commQr;
+
+      const epcPayload = [
+        'BCD',
+        '002',
+        '1',
+        'SCT',
+        '',
+        beneficiary,
+        ibanRaw,
+        'EUR' + amount.toFixed(2),
+        '',
+        '',
+        commQr.slice(0, 140)
+      ].join('\n');
+
+      renderEpcQr(epcPayload);
+    }
+
+    function renderEpcQr(payload) {
+      const container = document.getElementById('epcQrContainer');
+      if (!container) return;
+      if (typeof window.qrcode === 'function') {
+        try {
+          const qr = window.qrcode(0, 'M');
+          qr.addData(payload);
+          qr.make();
+          container.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+          return;
+        } catch (err) {}
+      }
+      container.innerHTML = `<div style="padding:12px; font-size:0.8rem; color:#4B554F;">QR Code bancaire disponible avec connexion Internet.<br>Utilisez le bouton « Copier l'IBAN ».</div>`;
+    }
+
+    /* ========================================================================
+       PROPERTY OFFER, CONTACT & RECAP MODAL
+       ======================================================================== */
+    function submitPropertyOffer(e) {
+      e.preventDefault();
+      const name = document.getElementById('propName').value.trim();
+      const contact = document.getElementById('propEmail').value.trim();
+      const type = document.getElementById('propType').value;
+      const loc = document.getElementById('propLocation').value.trim() || 'Non précisée';
+      const details = document.getElementById('propDetails').value.trim();
+
+      const body = [
+        'PROPOSITION COMITÉ IMMOBILIER — ASBL ENVOLE-TOI',
+        '------------------------------------------------',
+        'Nom / Organisation : ' + name,
+        'Contact : ' + contact,
+        'Type de soutien : ' + type,
+        'Commune du bien : ' + loc,
+        '',
+        'Détails :',
+        details
+      ].join('\n');
+
+      openRecapModal(
+        'Proposition au Comité Immobilier',
+        'secretariat@envole-toi.be',
+        'Comité Immobilier — ' + type + ' (' + name + ')',
+        body,
+        'Envole-Toi-Proposition-Immobiliere.txt'
+      );
+    }
+
+    function submitContact(e) {
+      e.preventDefault();
+      const name = document.getElementById('ctName').value.trim();
+      const email = document.getElementById('ctEmail').value.trim();
+      const dest = document.getElementById('ctService').value;
+      const subject = document.getElementById('ctSubject').value.trim();
+      const message = document.getElementById('ctMessage').value.trim();
+
+      const body = [
+        'Message depuis le site ASBL Envole-Toi',
+        'De : ' + name + ' (' + email + ')',
+        '----------------------------------------',
+        '',
+        message
+      ].join('\n');
+
+      openRecapModal(
+        'Votre message pour Envole-Toi',
+        dest,
+        subject,
+        body,
+        'Envole-Toi-Message.txt'
+      );
+    }
+
+    function openRecapModal(title, recipient, subject, text, filename) {
+      currentRecapFilename = filename || 'envole-toi-document.txt';
+      document.getElementById('recapModalTitle').textContent = title;
+      document.getElementById('recapModalBody').textContent = text;
+      const mailto = 'mailto:' + recipient +
+        '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(text.slice(0, 1750));
+      document.getElementById('recapMailtoLink').href = mailto;
+      document.getElementById('recapModal').classList.add('open');
+      document.body.classList.add('no-scroll');
+    }
+
+    function closeRecapModal() {
+      document.getElementById('recapModal').classList.remove('open');
+      document.body.classList.remove('no-scroll');
+    }
+
+    function copyRecapText() {
+      copyText(document.getElementById('recapModalBody').textContent, 'Texte récapitulatif copié !');
+    }
+
+    function downloadRecapTxt() {
+      const content = document.getElementById('recapModalBody').textContent;
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = currentRecapFilename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Fichier téléchargé : ' + currentRecapFilename);
+    }
+
+    /* ========================================================================
+       UTILITIES (CLIPBOARD & TOASTS)
+       ======================================================================== */
+    function copyText(text, successMsg) {
+      const clean = String(text).trim();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(clean).then(() => showToast(successMsg)).catch(() => fallbackCopy(clean, successMsg));
+      } else {
+        fallbackCopy(clean, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(msg); } catch (e) {}
+      ta.remove();
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        el.style.transition = 'all 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 3400);
+    }
+
+    /* ========================================================================
+       INITIALIZATION
+       ======================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedTheme = localStorage.getItem('envoletoi_theme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      syncThemeIcon(savedTheme);
+
+      document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+      renderPartie2Domains();
+      renderFaq('all');
+      updateDonationUI();
+      window.addEventListener('load', () => updateDonationUI());
+
+      const hash = (window.location.hash || '').replace('#', '');
+      const validTabs = ['accueil', 'apropos', 'candidatures', 'soutenir', 'informations', 'contacts'];
+      if (validTabs.includes(hash)) {
+        navigateTo(hash);
+      }
+    });
+  </script>
+</body>
+</html>
