@@ -4,7 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ASBL Envole-Toi — Parcours vers l'autonomie | Bruxelles</title>
-  <meta name="description" content="L'ASBL Envole-Toi accompagne les jeunes issu(e)s des services agréés de l'Aide à la jeunesse à Bruxelles vers l'autonomie : logements à tarif social et accompagnement socio-éducatif durant 3 ans." />
+
+
+
+<meta name="description" content="L'ASBL Envole-Toi accompagne les jeunes issu(e)s des services agréés de l'Aide à la jeunesse à Bruxelles vers l'autonomie : logements à tarif social et accompagnement socio-éducatif durant 3 ans." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -1718,6 +1721,31 @@
         border-color: #999999 !important;
       }
     }
+  
+    /* High-DPI mobile portrait & photo clarity */
+    .person-photo-wrap img,
+    .duo-avatar img,
+    .royal-media img {
+      image-rendering: -webkit-optimize-contrast;
+      transform: translateZ(0);
+      backface-visibility: hidden;
+    }
+    @media (max-width: 820px) {
+      .people-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .person-body {
+        padding: 13px 14px 15px;
+      }
+      .person-name {
+        font-size: 1.02rem;
+      }
+      .person-bio {
+        font-size: 0.8rem;
+      }
+    }
+
   </style>
 </head>
 <body>
